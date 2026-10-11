@@ -26,7 +26,7 @@
       </header>
       <p class="alt-page-index">01 / PHOTOGRAPHY <span>—</span> SELECTED WORK</p>
       <section class="atlas-view" id="atlasView" aria-label="Photography projects">
-        <canvas class="halftone-field halftone-field--atlas" id="atlasHalftone" aria-hidden="true"></canvas>
+        <canvas class="halftone-field halftone-field--atlas" id="atlasHalftone" data-dither="contours" aria-hidden="true"></canvas>
         <div class="orbit-diagram" id="orbitDiagram">
           <svg class="orbit-drawing" viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true">
             <ellipse class="orbit-drawing__outer" cx="500" cy="320" rx="465" ry="285" transform="rotate(-14 500 320)" />
@@ -59,7 +59,7 @@
       </section>
 
       <section class="project-view" id="projectView" aria-labelledby="projectViewTitle" hidden>
-        <canvas class="halftone-field halftone-field--detail" id="detailHalftone" aria-hidden="true"></canvas>
+        <canvas class="halftone-field halftone-field--detail" id="detailHalftone" data-dither="contours" aria-hidden="true"></canvas>
         <div class="project-content">
           <button class="back-button" id="backToAtlas" type="button">← Back to photography</button>
           <div class="project-view__heading">
@@ -81,7 +81,8 @@
       <button class="image-dialog__next" id="nextImage" type="button" aria-label="Next photograph">›</button>
       <p class="image-dialog__count" id="imageCount"></p>
     </dialog>
-    <script src="photography.js?v=20261009-2" defer></script>
+    <script src="alt/photography-dither.js?v=20261011-1" defer></script>
+    <script src="photography.js?v=20261011-1" defer></script>
     <script src="page-transition.js?v=20261009-2" defer></script>
   </body>
 </html>

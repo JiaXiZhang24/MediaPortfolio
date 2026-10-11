@@ -50,6 +50,9 @@
   const number = (index) => String(index + 1).padStart(2, "0");
 
   function createHalftoneField(canvas, patches) {
+    if (canvas.dataset.dither === "contours" && window.createPhotographyContourField) {
+      return window.createPhotographyContourField(canvas);
+    }
     const context = canvas.getContext("2d", { alpha: true });
     const bayer = [
       [0, 48, 12, 60, 3, 51, 15, 63],
