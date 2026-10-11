@@ -10,7 +10,10 @@
   let animationToken = 0;
 
   const pause = (duration) => new Promise((resolve) => window.setTimeout(resolve, duration));
-  const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+  const nextFrame = () => Promise.race([
+    new Promise((resolve) => requestAnimationFrame(resolve)),
+    pause(150),
+  ]);
 
   function createOverlay() {
     if (overlay) return;
@@ -46,13 +49,24 @@
     overlay.classList.add("is-animating");
     return new Promise((resolve) => {
       const start = performance.now();
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        window.clearTimeout(timer);
+        if (token === animationToken) maskCircle?.setAttribute("r", String(to));
+        resolve();
+      };
+      // Safari may suspend frame callbacks for a background or recently restored tab.
+      const timer = window.setTimeout(finish, duration + 250);
       function frame(time) {
-        if (token !== animationToken) return resolve();
+        if (finished) return;
+        if (token !== animationToken) return finish();
         const fraction = Math.min(1, (time - start) / duration);
         const eased = fraction * fraction * (3 - 2 * fraction);
         maskCircle.setAttribute("r", String(from + (to - from) * eased));
         if (fraction < 1) requestAnimationFrame(frame);
-        else resolve();
+        else finish();
       }
       requestAnimationFrame(frame);
     });
