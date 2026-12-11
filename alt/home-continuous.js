@@ -93,7 +93,7 @@ async function loadSection(panel){
   iframe.title=`${panel.querySelector('h2').textContent} portfolio`;
   const record={iframe,promise:null,visible:true};frames.set(panel.id,record);
   const sectionReady=new Promise(resolve=>{record.resolveReady=resolve;});
-  record.loadingTimeout=setTimeout(()=>failSection(panel,record,new Error('Section loading timed out.')),22000);
+  record.loadingTimeout=setTimeout(()=>failSection(panel,record,new Error('Section loading timed out.')),180000);
   window.PortfolioLoading?.update(panel.id,0);
   record.promise=(async()=>{
     try{
@@ -152,7 +152,7 @@ async function loadSection(panel){
       }
       const css=doc.createElement('link');css.rel='stylesheet';css.href=new URL('alt/home-section.css?v=20261120-about-scroll-1',baseURL).href;doc.head.append(css);
       const bridge=doc.createElement('script');bridge.src=new URL('alt/home-section-bridge.js?v=20261210-rows-1',baseURL).href;doc.head.insertBefore(bridge,doc.head.firstChild);
-      const progress=doc.createElement('script');progress.src=new URL('alt/section-loading-progress.js?v=20261211-1',baseURL).href;
+      const progress=doc.createElement('script');progress.src=new URL('alt/section-loading-progress.js?v=20261211-2',baseURL).href;
       doc.head.insertBefore(progress,bridge.nextSibling);
       iframe.srcdoc='<!doctype html>\n'+doc.documentElement.outerHTML;
       iframe.addEventListener('load',()=>{

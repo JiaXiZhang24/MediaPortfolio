@@ -44,7 +44,7 @@
   document.addEventListener('DOMContentLoaded',()=>{domReady=true;schedule();},{once:true});
   window.addEventListener('load',()=>{loaded=true;schedule();},{once:true});
   if(document.fonts)document.fonts.ready.then(()=>{fontsReady=true;schedule();},()=>{fontsReady=true;schedule();});
-  const timeout=setTimeout(()=>{if(!done)send({type:'portfolio:loading-timeout'});},20000);
+  const timeout=setTimeout(()=>{if(!done)send({type:'portfolio:loading-timeout'});},150000);
   window.addEventListener('pagehide',()=>{observer.disconnect();clearTimeout(timeout);},{once:true});
   schedule();
 })();
