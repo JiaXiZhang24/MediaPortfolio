@@ -36,7 +36,7 @@
     const app=domReady&&appReady(),images=requiredImages(),settled=images.filter(image=>image.complete).length;
     const base=(domReady?.15:0)+(loaded?.1:0)+(fontsReady?.05:0);
     const progress=Math.min(95,Math.round((base+(app?.6*(images.length?settled/images.length:1):0))*100));
-    const ready=domReady&&(loaded||section==='graphic-design')&&fontsReady&&app&&settled===images.length;
+    const ready=domReady&&(loaded||section==='graphic-design')&&app&&settled===images.length;
     send({type:'portfolio:loading',progress:ready?100:progress,ready});
     if(ready){done=true;document.documentElement.dataset.sectionReady='true';document.dispatchEvent(new window.Event('portfolio:section-ready'));observer.disconnect();clearTimeout(timeout);}
   }
