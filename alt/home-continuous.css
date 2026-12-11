@@ -1,0 +1,99 @@
+/* One document scrolls; the original section styles remain isolated. */
+html[data-home-layout="continuous"] {
+  height:auto;
+  min-height:100%;
+  scroll-padding-top:var(--home-header-height,64px);
+}
+html[data-home-layout="continuous"] body {
+  display:block;
+  height:auto;
+  min-height:100svh;
+  overflow-x:hidden;
+  overflow-y:auto;
+  background:#fff;
+}
+[data-home-layout="continuous"] .home-header {
+  position:sticky;
+  top:0;
+  z-index:80;
+  background:#fff;
+  isolation:isolate;
+}
+[data-home-layout="continuous"] .home-header::before {
+  content:"";position:absolute;inset:0 -4vw;background:#fff;z-index:-1;
+}
+[data-home-layout="continuous"] .home-nav a {position:relative;}
+[data-home-layout="continuous"] .home-nav .brand::before {content:none;}
+[data-home-layout="continuous"] .home-nav a.is-current::before {
+  content:"";position:absolute;left:-10px;top:50%;width:4px;height:4px;
+  border-radius:50%;background:#000;transform:translateY(-50%);
+}
+.continuous-portfolio {display:block;width:100%;}
+.portfolio-panel {
+  position:relative;
+  width:100%;
+  height:calc(100svh - var(--home-header-height,64px));
+  min-height:480px;
+  background:#fff;
+  scroll-margin-top:0;
+}
+/* Keep each composition inside one viewport. The remaining strip
+   belongs to the white paper below it, rather than stretching the artwork. */
+.home-motion-content {
+  position:relative;width:100%;
+  height:calc(100svh - var(--home-header-height,64px));min-height:480px;
+}
+.portfolio-panel#home,.portfolio-panel.portfolio-embedded {
+  --section-strip:14svh;
+  height:calc(100svh - var(--home-header-height,64px) + var(--section-strip));
+  min-height:calc(480px + var(--section-strip));
+}
+.portfolio-panel#home {--section-strip:7svh;}
+.portfolio-panel#photography {--section-strip:11svh;}
+/* The animation disappears into the paper before its canvas ends. */
+#home .artwork-canvas {
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 73%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 73%,transparent 100%);
+}
+.portfolio-panel + .portfolio-panel {margin-top:clamp(48px,7svh,96px);}
+.portfolio-embedded {overflow:hidden;}
+.portfolio-embedded iframe {
+  position:absolute;inset:0 auto auto 0;width:100%;
+  height:calc(100svh - var(--home-header-height,64px));min-height:480px;display:block;
+  border:0;background:#fff;opacity:0;transition:opacity 350ms ease;
+}
+.portfolio-embedded.is-ready iframe {opacity:1;}
+.section-loading {
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:16px;color:#999;pointer-events:none;
+}
+.section-loading p {font:400 32px/1.1 'Times New Roman',Times,serif;color:#777;margin:0;}
+.section-loading span,.section-loading a {font:10px/1.5 Arial,sans-serif;letter-spacing:.04em;}
+.section-loading a {pointer-events:auto;}
+.portfolio-embedded.is-ready .section-loading {display:none;}
+.portfolio-embedded.is-error .section-loading a {text-decoration:underline;text-underline-offset:4px;}
+html[data-home-layout="continuous"] body.has-section-modal,
+html[data-home-layout="continuous"] body:has(>#aboutDialog[open]) {overflow:hidden;}
+@media(max-width:760px) {
+  [data-home-layout="continuous"] .home-header::before {inset:0 -20px;}
+  .portfolio-panel {min-height:480px;}
+  #home .scene-notes {gap:12px;flex-wrap:wrap;}
+  #home .scene-notes p {white-space:normal;}
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-home-layout="continuous"] {scroll-behavior:auto;}
+  .portfolio-embedded iframe {transition:none;}
+}
+
+/* About is a page link and stays reachable on smaller screens. */
+.home-header a.about-button {display:inline;}
+@media(max-width:760px) {
+ .home-header .home-nav {font-size:clamp(11px,2.9vw,15px);gap:12px;}
+ .home-header .nav-links {gap:clamp(8px,2.5vw,14px);}
+}
+
+/* Keep all section links available on narrow screens. */
+@media(max-width:760px) {
+ .home-header .home-nav {align-items:flex-start;}
+ .home-header .nav-links {flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 100px);row-gap:10px;}
+}

@@ -1,0 +1,40 @@
+/* Navigation spacing for the first alternate portfolio. */
+:root.alt-site:not(.alt-two) :is(.site-header, .alt-home-header) {
+  padding-top: clamp(16px, 2.4vw, 30px);
+}
+:root.alt-site:not(.alt-two) :is(.primary-nav, .alt-home-nav) {
+  min-height: 34px;
+  padding-top: 0;
+  padding-bottom: 12px;
+  line-height: 1;
+}
+@media (max-width: 760px) {
+  :root.alt-site:not(.alt-two) :is(.site-header, .alt-home-header) {
+    padding-top: 14px;
+  }
+}
+
+/* A simple dot marks the current page; navigation text stays undecorated. */
+:root.alt-site:not(.alt-two) :is(.primary-nav, .alt-home-nav) .is-current::before {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: none;
+}
+:root.alt-site:not(.alt-two) :is(.primary-nav, .alt-home-nav) a {
+  text-decoration: none;
+}
+:root.alt-site:not(.alt-two) :is(.primary-nav, .alt-home-nav) a::after {
+  content: none;
+  display: none;
+}
+
+/* Project back controls use monochrome focus feedback without Safari's blue ring. */
+:root.alt-site:not(.alt-two) :is(.back-button, .dialog-close):is(:focus, :focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+:root.alt-site:not(.alt-two) :is(.back-button, .dialog-close):focus-visible {
+  font-weight: 700;
+}

@@ -119,6 +119,8 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const ditherBackground = document.querySelector("#ditherBackground");
 const ditherBackgroundNext = document.querySelector("#ditherBackgroundNext");
 const alternateLayout = Boolean(ditherBackground);
+// Only the Alt 1 page opts into the prismatic card renderer.
+const prismaticCardMotion = carousel.dataset.cardMotion === "prismatic";
 
 const bayer4 = [
   [0, 8, 2, 10],
@@ -126,7 +128,6 @@ const bayer4 = [
   [3, 11, 1, 9],
   [15, 7, 13, 5],
 ];
-const ditherPixelScale = 1;
 const ditherDark = [70, 70, 68];
 const ditherPaper = [253, 253, 252];
 let ditherRenderToken = 0;
@@ -134,6 +135,9 @@ let ditherResizeTimer = 0;
 let ditherTransitionTimer = 0;
 let activeDitherBackground = ditherBackground;
 let ditherHasRendered = false;
+let ditherTransitionFrame = 0;
+const renderedDitherCache = new Map();
+const yieldDitherWork = () => new Promise(resolve => setTimeout(resolve, 0));
 const roamingLuminanceByRatio = new Map();
 
 function presentDitherBackground(renderCanvas, width, height, token) {
@@ -152,9 +156,24 @@ function presentDitherBackground(renderCanvas, width, height, token) {
   }
 
   window.clearTimeout(ditherTransitionTimer);
+  window.cancelAnimationFrame(ditherTransitionFrame);
 
   const outgoing = activeDitherBackground;
   const incoming = outgoing === ditherBackground ? ditherBackgroundNext : ditherBackground;
+  // A new selection may arrive mid-dissolve. Preserve the currently visible blend first.
+  const composite = document.createElement("canvas");
+  composite.width=width;composite.height=height;
+  const compositeContext=composite.getContext("2d",{alpha:false});
+  compositeContext.fillStyle="#fdfdfc";compositeContext.fillRect(0,0,width,height);
+  const layers=[ditherBackground,ditherBackgroundNext].map(layer=>({layer,style:getComputedStyle(layer)}))
+    .sort((a,b)=>(parseInt(a.style.zIndex)||0)-(parseInt(b.style.zIndex)||0));
+  for(const {layer,style} of layers) {
+    if(!layer.width || !layer.height) continue;
+    compositeContext.globalAlpha=parseFloat(style.opacity)||0;
+    compositeContext.drawImage(layer,0,0,width,height);
+  }
+  outgoing.width=width;outgoing.height=height;
+  outgoing.getContext("2d",{alpha:false}).drawImage(composite,0,0);
 
   outgoing.style.transition = "none";
   outgoing.classList.add("is-visible");
@@ -170,7 +189,7 @@ function presentDitherBackground(renderCanvas, width, height, token) {
   incoming.dataset.ready = "true";
   void incoming.offsetWidth;
 
-  window.requestAnimationFrame(() => {
+  ditherTransitionFrame = window.requestAnimationFrame(() => {
     if (token !== ditherRenderToken) return;
 
     incoming.style.transition = "";
@@ -185,7 +204,7 @@ function presentDitherBackground(renderCanvas, width, height, token) {
       outgoing.style.zIndex = "0";
       void outgoing.offsetWidth;
       outgoing.style.transition = "";
-    }, 780);
+    }, 960);
   });
 }
 
@@ -241,6 +260,7 @@ function measureImageLuminance(src, targetRatio) {
       resolve(total / (samplePixels.length / 4));
     });
 
+    reference.addEventListener("error", () => resolve(0.5), {once:true});
     reference.src = src;
   });
 
@@ -248,91 +268,60 @@ function measureImageLuminance(src, targetRatio) {
   return measurement;
 }
 
-function renderDitherBackground(src) {
+async function renderDitherBackground(src) {
   if (!ditherBackground) return;
-
   const token = ++ditherRenderToken;
-  const width = Math.max(1, Math.round(carousel.clientWidth));
-  const height = Math.max(1, Math.round(carousel.clientHeight));
-  const image = new Image();
-
-  image.addEventListener("load", async () => {
-    if (token !== ditherRenderToken) return;
-
-    const renderCanvas = document.createElement("canvas");
-    renderCanvas.width = width;
-    renderCanvas.height = height;
-    const context = renderCanvas.getContext("2d", { alpha: false });
-    const sourceRatio = image.naturalWidth / image.naturalHeight;
-    const canvasRatio = width / height;
-    let sourceWidth = image.naturalWidth;
-    let sourceHeight = image.naturalHeight;
-    let sourceX = 0;
-    let sourceY = 0;
-
-    if (sourceRatio > canvasRatio) {
-      sourceWidth = image.naturalHeight * canvasRatio;
-      sourceX = (image.naturalWidth - sourceWidth) / 2;
-    } else {
-      sourceHeight = image.naturalWidth / canvasRatio;
-      sourceY = (image.naturalHeight - sourceHeight) / 2;
-    }
-
-    context.drawImage(
-      image,
-      sourceX,
-      sourceY,
-      sourceWidth,
-      sourceHeight,
-      0,
-      0,
-      width,
-      height,
-    );
-
-    const frame = context.getImageData(0, 0, width, height);
-    const pixels = frame.data;
-    let totalLuminance = 0;
-
-    for (let offset = 0; offset < pixels.length; offset += 4) {
-      totalLuminance += (pixels[offset] * 0.299 + pixels[offset + 1] * 0.587 + pixels[offset + 2] * 0.114) / 255;
-    }
-
-    const averageLuminance = totalLuminance / (pixels.length / 4);
-    const roamingLuminance = await measureImageLuminance("assets/videography/roaming/cover.jpg", canvasRatio);
-    if (token !== ditherRenderToken) return;
-    const luminanceShift = (roamingLuminance - averageLuminance) * 0.8;
-
-    for (let y = 0; y < height; y += 1) {
-      for (let x = 0; x < width; x += 1) {
-        const offset = (y * width + x) * 4;
-        const ditherCellX = Math.floor(x / ditherPixelScale);
-        const ditherCellY = Math.floor(y / ditherPixelScale);
-        const sampleX = Math.min(width - 1, Math.floor((ditherCellX + 0.5) * ditherPixelScale));
-        const sampleY = Math.min(height - 1, Math.floor((ditherCellY + 0.5) * ditherPixelScale));
-        const sampleOffset = (sampleY * width + sampleX) * 4;
-        const luminance = (pixels[sampleOffset] * 0.299 + pixels[sampleOffset + 1] * 0.587 + pixels[sampleOffset + 2] * 0.114) / 255;
-        const brightnessAdjusted = Math.min(1, Math.max(0, (luminance + luminanceShift) * 1.07));
-        const matrixX = ditherCellX % 4;
-        const matrixY = ditherCellY % 4;
-        const threshold = (bayer4[matrixY][matrixX] + 0.5) / 16;
-        const color = brightnessAdjusted >= threshold ? ditherPaper : ditherDark;
-
-        pixels[offset] = color[0];
-        pixels[offset + 1] = color[1];
-        pixels[offset + 2] = color[2];
-        pixels[offset + 3] = 255;
+  const factor = Math.min(1, Math.sqrt(900000 / (carousel.clientWidth * carousel.clientHeight)));
+  const width = Math.max(1, Math.round(carousel.clientWidth * factor));
+  const height = Math.max(1, Math.round(carousel.clientHeight * factor));
+  const key = `${src}:${width}:${height}`;
+  if (renderedDitherCache.has(key)) {
+    presentDitherBackground(renderedDitherCache.get(key),width,height,token);
+    return;
+  }
+  const image = await new Promise(resolve => {
+    const loaded = new Image();
+    loaded.onload = () => resolve(loaded);
+    loaded.onerror = () => resolve(null);
+    loaded.src = src;
+  });
+  if (!image || token !== ditherRenderToken) return;
+  const renderCanvas = document.createElement("canvas");
+  renderCanvas.width = width; renderCanvas.height = height;
+  const context = renderCanvas.getContext("2d", {alpha:false,willReadFrequently:true});
+  const sourceRatio = image.naturalWidth / image.naturalHeight, ratio = width / height;
+  let sw = image.naturalWidth, sh = image.naturalHeight, sx = 0, sy = 0;
+  if(sourceRatio>ratio) {sw=image.naturalHeight*ratio;sx=(image.naturalWidth-sw)/2;}
+  else {sh=image.naturalWidth/ratio;sy=(image.naturalHeight-sh)/2;}
+  context.drawImage(image,sx,sy,sw,sh,0,0,width,height);
+  const frame = context.getImageData(0,0,width,height), pixels = frame.data;
+  const reference = await measureImageLuminance("assets/videography/roaming/cover.jpg",ratio);
+  if(token!==ditherRenderToken) return;
+  let total = 0;
+  // Work in short chunks so the navigation reveal and orbit can keep drawing frames.
+  for(let row=0;row<height;row+=48) {
+    const end=Math.min(height,row+48)*width*4;
+    for(let offset=row*width*4;offset<end;offset+=4) total+=(pixels[offset]*0.299+pixels[offset+1]*0.587+pixels[offset+2]*0.114)/255;
+    await yieldDitherWork(); if(token!==ditherRenderToken) return;
+  }
+  const shift=(reference-total/(width*height))*0.8;
+  for(let row=0;row<height;row+=40) {
+    for(let y=row;y<Math.min(height,row+40);y++) {
+      for(let x=0;x<width;x++) {
+        const offset=(y*width+x)*4;
+        const luminance=(pixels[offset]*0.299+pixels[offset+1]*0.587+pixels[offset+2]*0.114)/255;
+        const brightness=Math.min(1,Math.max(0,(luminance+shift)*1.07));
+        const threshold=(bayer4[y&3][x&3]+0.5)/16;
+        const color=brightness>=threshold?ditherPaper:ditherDark;
+        pixels[offset]=color[0];pixels[offset+1]=color[1];pixels[offset+2]=color[2];pixels[offset+3]=255;
       }
     }
-
-    context.putImageData(frame, 0, 0);
-
-    if (token !== ditherRenderToken) return;
-
-    presentDitherBackground(renderCanvas, width, height, token);
-  });
-
-  image.src = src;
+    await yieldDitherWork(); if(token!==ditherRenderToken) return;
+  }
+  context.putImageData(frame,0,0);
+  renderedDitherCache.set(key,renderCanvas);
+  if(renderedDitherCache.size>10) renderedDitherCache.delete(renderedDitherCache.keys().next().value);
+  presentDitherBackground(renderCanvas,width,height,token);
 }
 
 const cards = projects.map((project, index) => {
@@ -365,12 +354,15 @@ let rotation = 0;
 let velocity = 0;
 let targetRotation = 0;
 let selectedIndex = 0;
+let snappingIndex = null;
 let dragging = false;
 let dragDistance = 0;
 let lastPointerX = 0;
 let lastPointerY = 0;
 let lastPointerTime = 0;
 let lastFrameTime = performance.now();
+let lastOrbitRotation = rotation;
+let lastOrbitPaint = performance.now();
 
 function modulo(value, divisor) {
   return ((value % divisor) + divisor) % divisor;
@@ -413,6 +405,14 @@ function positionCards() {
   const radiusX = mobile ? 1.18 * width : 0.84 * width;
   const centerY = mobile ? 0.42 * height : 0.5 * height;
   const radiusY = mobile ? 0.36 * height : 0.44 * height;
+  const now = performance.now();
+  const seconds = Math.max(1 / 120, Math.min(.1, (now - lastOrbitPaint) / 1000));
+  const angularVelocity = (rotation - lastOrbitRotation) / seconds;
+  lastOrbitRotation = rotation;
+  lastOrbitPaint = now;
+  const motionCards = prismaticCardMotion ? [] : null;
+  const cardWidth = prismaticCardMotion ? cards[0].offsetWidth : 0;
+  const cardHeight = prismaticCardMotion ? cards[0].offsetHeight : 0;
 
   cards.forEach((card, index) => {
     const angle = index * step + rotation;
@@ -427,8 +427,22 @@ function positionCards() {
     card.style.opacity = String(opacity);
     card.style.pointerEvents = depth > 0.18 ? "auto" : "none";
     card.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale}) rotate(${tilt}deg)`;
+    if (motionCards) {
+      motionCards.push({ element: card, index, angle, x, y, scale, opacity, tilt, depth });
+    }
   });
 
+  if (motionCards) {
+    carousel.dispatchEvent(new CustomEvent("videography:orbit-frame", {
+      detail: { width, height, cardWidth, cardHeight, rotation, angularVelocity, step, cards: motionCards },
+    }));
+  }
+
+  if(snappingIndex!==null) {
+    if(Math.abs(shortestAngle(rotation,targetRotation))<0.012) {
+      rotation=targetRotation;selectedIndex=snappingIndex;snappingIndex=null;
+    } else return;
+  }
   const nextSelection = selectionForRotation(rotation);
   if (nextSelection !== selectedIndex) {
     selectedIndex = nextSelection;
@@ -438,6 +452,7 @@ function positionCards() {
 
 function snapToIndex(index) {
   selectedIndex = modulo(index, projects.length);
+  snappingIndex = selectedIndex;
   velocity = 0;
   const desired = -selectedIndex * step;
   targetRotation = rotation + shortestAngle(rotation, desired);
@@ -487,6 +502,16 @@ function hideProject() {
   document.body.style.overflow = "";
 }
 
+// Exact-project requests from the continuous home's image cards.
+if (document.documentElement.dataset.homeSection === 'videography') {
+  document.addEventListener('videography:preview-project', event => {
+    const id = event.detail?.project;
+    const index = projects.findIndex(project => project.video.split('/')[2] === id);
+    if (index < 0) return;
+    snapToIndex(index);
+  });
+}
+
 cards.forEach((card, index) => {
   card.addEventListener("click", () => {
     if (dragDistance > 8) return;
@@ -501,13 +526,15 @@ cards.forEach((card, index) => {
 carousel.addEventListener("pointerdown", (event) => {
   if (event.button !== 0) return;
   dragging = true;
+  snappingIndex = null;
   dragDistance = 0;
   velocity = 0;
   lastPointerX = event.clientX;
   lastPointerY = event.clientY;
   lastPointerTime = performance.now();
   carousel.classList.add("is-dragging");
-  carousel.setPointerCapture(event.pointerId);
+  // Keep an ordinary click targeted at its card; capture only actual drags.
+  if (!prismaticCardMotion) carousel.setPointerCapture(event.pointerId);
 });
 
 carousel.addEventListener("pointermove", (event) => {
@@ -521,6 +548,9 @@ carousel.addEventListener("pointermove", (event) => {
   rotation += delta * 0.0037;
   velocity = (delta * 0.0037) / (elapsed / 16.67);
   dragDistance += Math.hypot(deltaX, deltaY);
+  if (prismaticCardMotion && dragDistance > 4 && !carousel.hasPointerCapture(event.pointerId)) {
+    carousel.setPointerCapture(event.pointerId);
+  }
   targetRotation = rotation;
   lastPointerX = event.clientX;
   lastPointerY = event.clientY;
@@ -544,6 +574,7 @@ carousel.addEventListener(
   (event) => {
     event.preventDefault();
     const input = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    snappingIndex = null;
     velocity += input * -0.00038;
     targetRotation = rotation;
   },
@@ -584,6 +615,9 @@ window.addEventListener("resize", () => {
 });
 
 function animate(now) {
+  if(document.hidden || document.documentElement.classList.contains("page-transition-running")) {
+    lastFrameTime=now;requestAnimationFrame(animate);return;
+  }
   const elapsed = Math.min(2, (now - lastFrameTime) / 16.67);
   lastFrameTime = now;
 

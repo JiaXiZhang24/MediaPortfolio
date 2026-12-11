@@ -1,0 +1,15 @@
+/* Loading uses only a word and a percentage, on the site's white paper. */
+.portfolio-loader {
+  position:fixed;inset:0;z-index:2147483646;display:none;
+  align-items:center;justify-content:center;gap:12px;background:#fff;color:#30302e;
+  font:400 16px/1.4 Arial,Helvetica,sans-serif;opacity:1;transition:opacity 140ms ease;
+}
+html.has-initial-loader .portfolio-loader {display:flex!important;}
+html.has-initial-loader body {overflow:hidden!important;}
+.portfolio-loader.is-leaving {opacity:0;pointer-events:none;}
+.portfolio-loading-number {min-width:4ch;font-variant-numeric:tabular-nums;}
+.section-loading [data-section-loading] {display:flex;gap:12px;align-items:center;font:400 16px/1.4 Arial,Helvetica,sans-serif;color:#777;letter-spacing:0;}
+.section-loading [data-section-loading] span {font:inherit;letter-spacing:inherit;}
+.section-loading>a {display:none;}
+.portfolio-embedded.is-error .section-loading>a {display:block;}
+@media(prefers-reduced-motion:reduce) {.portfolio-loader {transition:none;}}

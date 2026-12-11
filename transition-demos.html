@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page Transition Studies — Cathy Zhang Portfolio</title>
+    <link rel="stylesheet" href="transition-demos.css" />
+  </head>
+  <body>
+    <main class="study">
+      <header class="study-header">
+        <div>
+          <p class="eyebrow">CATHY ZHANG / PORTFOLIO STUDIES</p>
+          <h1>Between pages<span class="period">.</span></h1>
+          <p class="intro">Three ways the portfolio could change scenes. Choose a treatment, then click a different page in the preview.</p>
+        </div>
+        <p class="study-note">INTERACTIVE PREVIEW<br />PORTFOLIO PAGES UNCHANGED</p>
+      </header>
+
+      <section class="options" aria-label="Choose a transition">
+        <button class="option is-selected" type="button" data-mode="dither" aria-pressed="true">
+          <span class="option-number">01 / EXPERIMENTAL</span>
+          <span class="option-title">Dither dissolve</span>
+          <span class="option-description">The image breaks into ordered ink pixels, then the next page prints itself into view.</span>
+          <span class="option-mark option-mark--dither" aria-hidden="true"></span>
+        </button>
+        <button class="option" type="button" data-mode="orbit" aria-pressed="false">
+          <span class="option-number">02 / MANUSCRIPT</span>
+          <span class="option-title">Orbit reveal</span>
+          <span class="option-description">A rotating diagram expands into a circular reveal, echoing the photography page.</span>
+          <span class="option-mark option-mark--orbit" aria-hidden="true"></span>
+        </button>
+        <button class="option" type="button" data-mode="line" aria-pressed="false">
+          <span class="option-number">03 / MINIMAL</span>
+          <span class="option-title">Ink line</span>
+          <span class="option-description">A thin progress line holds the old view, then the new page softly fades in.</span>
+          <span class="option-mark option-mark--line" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <section class="preview-section" aria-label="Interactive transition preview">
+        <div class="preview-heading">
+          <p>LIVE STUDY <span>—</span> <span id="modeLabel">DITHER DISSOLVE</span></p>
+          <p>CHOOSE A DESTINATION BELOW</p>
+        </div>
+        <div class="preview" id="preview">
+          <div class="scene scene--current" id="currentScene"></div>
+          <div class="scene scene--incoming" id="incomingScene" aria-hidden="true"></div>
+          <div class="orbit-overlay" id="orbitOverlay" aria-hidden="true"><span></span><span></span><i></i></div>
+          <canvas class="pixel-overlay" id="pixelOverlay" aria-hidden="true"></canvas>
+          <div class="line-overlay" id="lineOverlay" aria-hidden="true"><span></span></div>
+          <div class="preparing" id="preparing" role="status" aria-live="polite">PREPARING THE NEXT PAGE</div>
+        </div>
+        <div class="preview-controls">
+          <div class="page-choices" aria-label="Preview destinations">
+            <button type="button" data-page="photography">01 Photography</button>
+            <button type="button" data-page="videography">02 Videography</button>
+            <button type="button" data-page="graphic">03 Graphic Design</button>
+          </div>
+          <button class="replay" id="replay" type="button">Replay transition <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="preview-caption">This is a visual study using simplified versions of the portfolio pages. The final transition would wait for each page’s key images and layout before revealing it.</p>
+      </section>
+    </main>
+    <script src="transition-demos.js"></script>
+  </body>
+</html>

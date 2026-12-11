@@ -1,17 +1,22 @@
 <!doctype html>
-<html lang="en">
+<!-- MAIN portfolio: promoted from alt/alt-videography.html on 2026-11-02. -->
+<html lang="en" class="alt-site" data-portfolio-version="alt-1" data-site-context="main">
   <head>
     <meta charset="UTF-8" />
+    <base href="./" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>document.documentElement.classList.add("page-transition-pending"); setTimeout(() => document.documentElement.classList.remove("page-transition-pending"), 10000);</script>
     <meta
       name="description"
       content="Cathy Zhang — videography portfolio, short films, moving-image works, and selected frames."
     />
-    <title>Videography — Cathy Zhang Portfolio</title>
+    <title>[MAIN] Videography — Cathy Zhang Portfolio</title>
     <link rel="stylesheet" href="videography.css?v=20261009-1" />
     <link rel="stylesheet" href="videography-alt.css?v=20261009-2" />
-    <link rel="stylesheet" href="page-transition.css?v=20261009-2" />
+    <link rel="stylesheet" href="page-transition.css?v=20261012-1" />
+    <link rel="stylesheet" href="alt/alt.css?v=20261102-white" />
+    <link rel="stylesheet" href="portfolio-ui.css?v=20261012-2" />
+    <link rel="stylesheet" href="alt/navigation.css?v=20261018-12" />
   </head>
   <body class="video-page--alternate">
     <main class="video-page">
@@ -21,15 +26,18 @@
           <div class="nav-sections">
             <a href="photography.html">Photography</a>
             <a href="videography.html" class="is-current" aria-current="page">Videography</a>
-            <a href="graphic-design.html">Graphic Design</a>
+            <a href="graphic-design.html?design=alt1-20261102-2">Graphic Design</a>
             <span class="nav-pending" title="About page coming soon">About</span>
           </div>
         </nav>
       </header>
 
+
       <section class="carousel" id="carousel" aria-label="Selected videography projects">
-        <canvas class="dither-background is-visible" id="ditherBackground" aria-hidden="true"></canvas>
-        <canvas class="dither-background" id="ditherBackgroundNext" aria-hidden="true"></canvas>
+        <div class="dither-layer" aria-hidden="true">
+          <canvas class="dither-background is-visible" id="ditherBackground" aria-hidden="true"></canvas>
+          <canvas class="dither-background" id="ditherBackgroundNext" aria-hidden="true"></canvas>
+        </div>
         <div class="orbit-void" aria-hidden="true"></div>
         <div class="orbit-line" aria-hidden="true"></div>
         <div class="index-panel" aria-hidden="true"></div>
@@ -85,7 +93,7 @@
       </div>
     </dialog>
 
-    <script src="videography.js?v=20261009-2"></script>
-    <script src="page-transition.js?v=20261009-2" defer></script>
+    <script src="videography.js?v=20261012-1"></script>
+    <script src="page-transition.js?v=20261012-2" defer></script>
   </body>
 </html>

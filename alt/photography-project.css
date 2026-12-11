@@ -1,0 +1,126 @@
+/* Layered photographic exhibitions, exclusive to the first alternate portfolio. */
+.exhibition-open .site-header { position: sticky; top: 0; }
+.exhibition-open .alt-page-index { display: none; }
+.alt-site .exhibition-open .project-view {
+  min-height: 100svh;
+  padding: 0 0 18vh;
+  color: #fff;
+  --muted: rgba(255, 255, 255, .78);
+  --line: rgba(255, 255, 255, .4);
+  --opening-section-lead: 0px;
+}
+.project-backdrop { position: fixed; z-index: -1; inset: var(--exhibition-header-height, 0px) 0 0; overflow: hidden; background: #424744; }
+.project-backdrop img { width: 100%; height: 100%; object-fit: cover; }
+.project-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(13, 20, 17, .18), rgba(13, 20, 17, .08) 60%, rgba(13, 20, 17, .42)), linear-gradient(0deg, rgba(13, 20, 17, .2), transparent 65%);
+}
+.exhibition-open #detailHalftone { display: none; }
+.alt-site .exhibition-open .project-content { width: 100%; padding: 0; }
+.exhibition-open .back-button {
+  position: fixed;
+  z-index: 6;
+  top: 112px;
+  right: 4vw;
+  color: #fff;
+  font-size: 9px;
+  text-shadow: 0 1px 12px #25332a;
+}
+.alt-site .exhibition-open .project-view__heading {
+  position: relative;
+  z-index: 5;
+  left: 4vw;
+  width: 66vw;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 60px 0 0;
+  border: 0;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, .2);
+}
+.alt-site .exhibition-open .project-view__heading h1 {
+  font-size: clamp(40px, 4.5vw, 78px);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.exhibition-open .section-links { flex-direction: row; gap: 22px; margin-top: 18px; }
+.exhibition-open .section-links a { color: #fff; font-size: 9px; line-height: 1.6; }
+.exhibition-open .section-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.exhibition-open .project-sections { width: 66vw; margin-left: 4vw;  }
+.exhibition-open .project-view:has(.project-section:first-child .project-section__heading) { --opening-section-lead: 36.6px; }
+.exhibition-open .project-section { padding: 0; scroll-margin-top: 140px; }
+.exhibition-open .project-section + .project-section { margin-top: 7vw; }
+.alt-site .exhibition-open .project-section__heading { margin: 0 0 16.8px; padding: 0 0 2.8px; border-color: var(--line); }
+.exhibition-open .project-section__heading h2 { font: 10px/1.6 Arial, Helvetica, sans-serif; letter-spacing: .15em; text-transform: uppercase; }
+.exhibition-open .photo-grid { align-items: start; gap: clamp(10px, 1.2vw, 22px); }
+.exhibition-open .photo-item { display: block; overflow: hidden; }
+.alt-site .exhibition-open .photo-item img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+  box-shadow: none;
+}
+.exhibition-open .photo-item__caption { display: none; }
+
+/* Square frames for War and Georgia; full original photographs in other grids. */
+.exhibition-open [data-layout="square"] .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.exhibition-open [data-layout="square"] .photo-item { aspect-ratio: 1; }
+.alt-site .exhibition-open [data-layout="square"] .photo-item img { height: 100%; object-fit: cover; }
+.exhibition-open [data-layout="natural"] .photo-grid { display: flex; flex-direction: column; }
+.exhibition-open .photo-row { display: grid; width: 100%; gap: clamp(10px, 1.2vw, 22px); align-items: start; }
+.exhibition-open .photo-row--full .photo-item { width: 100%; }
+.alt-site .exhibition-open [data-layout="natural"] .photo-item img { height: 100%; }
+
+/* Tai Yuan Road returns to the spacious, varied image arrangement. */
+.exhibition-open [data-layout="scattered"] .photo-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10vh 2vw; }
+.exhibition-open [data-layout="scattered"] .photo-item:nth-child(6n + 1) { grid-column: 1 / span 8; }
+.exhibition-open [data-layout="scattered"] .photo-item:nth-child(6n + 2) { grid-column: 10 / -1; margin-top: 24vh; }
+.exhibition-open [data-layout="scattered"] .photo-item:nth-child(6n + 3) { grid-column: 3 / span 9; margin-top: 2vh; }
+.exhibition-open [data-layout="scattered"] .photo-item:nth-child(6n + 4) { grid-column: 1 / span 5; }
+.exhibition-open [data-layout="scattered"] .photo-item:nth-child(6n + 5) { grid-column: 8 / -1; margin-top: 15vh; }
+.exhibition-open [data-layout="scattered"] .photo-item:nth-child(6n) { grid-column: 2 / span 10; }
+.alt-site .exhibition-open .detail-index { top: 150px; right: 4vw; }
+.exhibition-open .detail-index .project-list button { color: rgba(255, 255, 255, .72); font-size: 9px; line-height: 1.8; text-shadow: 0 1px 12px #25332a; }
+.alt-site .exhibition-open .detail-index .project-list button:is(.is-active, :hover, :focus-visible) { color: #fff; }
+.exhibition-open .detail-index .project-list button.is-active { text-decoration: none; }
+.exhibition-open .project-count { color: rgba(255, 255, 255, .75); font-size: 9px; }
+
+.exhibition-progress {
+  position: fixed;
+  z-index: 60;
+  top: var(--exhibition-progress-top, 64px);
+  left: var(--exhibition-progress-left, 4vw);
+  right: var(--exhibition-progress-right, 4vw);
+  height: var(--photo-transition-line-thickness, 6.4px);
+  pointer-events: none;
+  color: #555;
+  opacity: 1;
+}
+.exhibition-progress__line { display:block; width:100%; height:100%; background:currentColor; transform:scaleX(var(--exhibition-progress,0)); transform-origin:left; transition:transform 180ms ease-out; }
+.exhibition-progress-status { position:fixed; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.exhibition-progress-status.is-error { z-index:61; top:calc(var(--exhibition-progress-top,64px) + 12px); right:4vw; width:auto; height:auto; max-width:calc(100vw - 8vw); clip-path:none; white-space:normal; padding:10px 14px; color:#333; background:#fdfdfc; border:1px solid #bbb; font:12px/1.5 Arial,Helvetica,sans-serif; }
+
+@media (max-width: 760px) {
+  .alt-site .exhibition-open .site-header { padding: 14px 5vw 0; }
+  .exhibition-open .back-button { top: 94px; right: 5vw; font-size: 8px; }
+  .alt-site .exhibition-open .detail-index { position: relative; top: auto; right: auto; width: 90%; max-width: none; margin: 12vh 5% 0; padding-top: 22px; border-top: 1px solid var(--line); }
+  .exhibition-open .detail-index .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .exhibition-open .detail-index .project-list button { white-space: normal; font-size: 8px; }
+  .alt-site .exhibition-open .project-view__heading { left: auto; width: 90%; margin: 0 5vw; padding: 60px 0 0; }
+  .alt-site .exhibition-open .project-view__heading h1 { max-width: 80%; font-size: clamp(44px, 10vw, 65px); }
+  .exhibition-open .section-links { flex-direction: row; gap: 16px; margin-top: 18px; }
+  .exhibition-open .project-sections { width: 90%; margin: 0 5%; }
+  .exhibition-open [data-layout="square"] .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exhibition-open [data-layout="scattered"] .photo-grid { gap: 8vh 3vw; }
+  .exhibition-open [data-layout="scattered"] .photo-item:nth-child(6n + 2) { grid-column: 9 / -1; margin-top: 10vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exhibition-progress, .exhibition-progress__line { transition: none; }
+}

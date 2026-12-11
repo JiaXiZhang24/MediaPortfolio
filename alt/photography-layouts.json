@@ -1,0 +1,1416 @@
+{
+  "version": 1,
+  "projects": {
+    "war-2026": {
+      "background": "assets/photography/projects/war-2026/07.jpg",
+      "transitionColor": "#bfdfe6",
+      "layout": "square",
+      "uploads": [],
+      "texts": {
+        "title": {
+          "content": "Checkpoint — 2026",
+          "font": "inherit",
+          "size": null,
+          "color": "inherit",
+          "bold": false,
+          "italic": false,
+          "align": "left",
+          "lineHeight": null,
+          "tracking": null
+        },
+        "subtitle": {
+          "content": "",
+          "font": "inherit",
+          "size": 12,
+          "color": "inherit",
+          "bold": false,
+          "italic": false,
+          "align": "left",
+          "lineHeight": null,
+          "tracking": null
+        },
+        "sections": [
+          {
+            "content": "",
+            "font": "inherit",
+            "size": 10,
+            "color": "inherit",
+            "bold": false,
+            "italic": false,
+            "align": "left",
+            "lineHeight": null,
+            "tracking": null
+          }
+        ]
+      },
+      "textBoxes": [],
+      "focalX": 0,
+      "focalY": 12,
+      "galleryWidth": 66,
+      "gap": 14,
+      "columns": 3,
+      "sections": [
+        {
+          "order": [
+            "assets/photography/projects/war-2026/08.jpg",
+            "assets/photography/projects/war-2026/05.jpg",
+            "assets/photography/projects/war-2026/02.jpg",
+            "assets/photography/projects/war-2026/09.jpg",
+            "assets/photography/projects/war-2026/07.jpg",
+            "assets/photography/projects/war-2026/03.jpg",
+            "assets/photography/projects/war-2026/04.jpg",
+            "assets/photography/projects/war-2026/06.jpg",
+            "assets/photography/projects/war-2026/01.jpg"
+          ],
+          "hidden": [],
+          "rows": [
+            [
+              "assets/photography/projects/war-2026/08.jpg",
+              "assets/photography/projects/war-2026/05.jpg",
+              "assets/photography/projects/war-2026/02.jpg"
+            ],
+            [
+              "assets/photography/projects/war-2026/09.jpg",
+              "assets/photography/projects/war-2026/07.jpg",
+              "assets/photography/projects/war-2026/03.jpg"
+            ],
+            [
+              "assets/photography/projects/war-2026/04.jpg",
+              "assets/photography/projects/war-2026/06.jpg",
+              "assets/photography/projects/war-2026/01.jpg"
+            ]
+          ],
+          "frames": {
+            "assets/photography/projects/war-2026/01.jpg": {
+              "span": 1,
+              "x": 18,
+              "y": 380,
+              "width": 74,
+              "rotation": 0
+            },
+            "assets/photography/projects/war-2026/02.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 0,
+              "width": 66,
+              "rotation": 0
+            },
+            "assets/photography/projects/war-2026/03.jpg": {
+              "span": 1,
+              "x": 78,
+              "y": 28,
+              "width": 22,
+              "rotation": 0
+            },
+            "assets/photography/projects/war-2026/04.jpg": {
+              "span": 1,
+              "x": 18,
+              "y": 80,
+              "width": 74,
+              "rotation": 0
+            },
+            "assets/photography/projects/war-2026/05.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 140,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/war-2026/06.jpg": {
+              "span": 1,
+              "x": 60,
+              "y": 160,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/war-2026/07.jpg": {
+              "span": 1,
+              "x": 8,
+              "y": 220,
+              "width": 84,
+              "rotation": 0
+            },
+            "assets/photography/projects/war-2026/08.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 300,
+              "width": 66,
+              "rotation": 0
+            },
+            "assets/photography/projects/war-2026/09.jpg": {
+              "span": 1,
+              "x": 78,
+              "y": 328,
+              "width": 22,
+              "rotation": 0
+            }
+          }
+        }
+      ]
+    },
+    "botanic-gardens": {
+      "background": "assets/photography/projects/botanic-gardens/03.jpg",
+      "transitionColor": "#bfeba3",
+      "layout": "natural",
+      "uploads": [],
+      "texts": {
+        "title": {
+          "content": "Botanic Gardens — 2024",
+          "font": "inherit",
+          "size": null,
+          "color": "inherit",
+          "bold": false,
+          "italic": false,
+          "align": "left",
+          "lineHeight": null,
+          "tracking": null
+        },
+        "subtitle": {
+          "content": "",
+          "font": "inherit",
+          "size": 12,
+          "color": "inherit",
+          "bold": false,
+          "italic": false,
+          "align": "left",
+          "lineHeight": null,
+          "tracking": null
+        },
+        "sections": [
+          {
+            "content": "Kew Garden",
+            "font": "inherit",
+            "size": 10,
+            "color": "inherit",
+            "bold": false,
+            "italic": false,
+            "align": "left",
+            "lineHeight": null,
+            "tracking": null
+          },
+          {
+            "content": "Shanghai Botanic Garden",
+            "font": "inherit",
+            "size": 10,
+            "color": "inherit",
+            "bold": false,
+            "italic": false,
+            "align": "left",
+            "lineHeight": null,
+            "tracking": null
+          }
+        ]
+      },
+      "textBoxes": [],
+      "focalX": 38,
+      "focalY": 19,
+      "galleryWidth": 62,
+      "gap": 16,
+      "columns": 3,
+      "sections": [
+        {
+          "order": [
+            "assets/photography/projects/botanic-gardens/01.jpg",
+            "assets/photography/projects/botanic-gardens/05.jpg",
+            "assets/photography/projects/botanic-gardens/03.jpg",
+            "assets/photography/projects/botanic-gardens/06.jpg",
+            "assets/photography/projects/botanic-gardens/02.jpg",
+            "assets/photography/projects/botanic-gardens/04.jpg"
+          ],
+          "hidden": [],
+          "rows": [
+            [
+              "assets/photography/projects/botanic-gardens/01.jpg",
+              "assets/photography/projects/botanic-gardens/05.jpg"
+            ],
+            [
+              "assets/photography/projects/botanic-gardens/03.jpg",
+              "assets/photography/projects/botanic-gardens/06.jpg"
+            ],
+            [
+              "assets/photography/projects/botanic-gardens/02.jpg",
+              "assets/photography/projects/botanic-gardens/04.jpg"
+            ]
+          ],
+          "frames": {
+            "assets/photography/projects/botanic-gardens/01.jpg": {
+              "span": 1,
+              "x": 8,
+              "y": 220,
+              "width": 84,
+              "rotation": 0
+            },
+            "assets/photography/projects/botanic-gardens/02.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 0,
+              "width": 66,
+              "rotation": 0
+            },
+            "assets/photography/projects/botanic-gardens/03.jpg": {
+              "span": 1,
+              "x": 78,
+              "y": 28,
+              "width": 22,
+              "rotation": 0
+            },
+            "assets/photography/projects/botanic-gardens/04.jpg": {
+              "span": 1,
+              "x": 18,
+              "y": 80,
+              "width": 74,
+              "rotation": 0
+            },
+            "assets/photography/projects/botanic-gardens/05.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 140,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/botanic-gardens/06.jpg": {
+              "span": 1,
+              "x": 60,
+              "y": 160,
+              "width": 40,
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "order": [
+            "assets/photography/projects/botanic-gardens/07.jpg",
+            "assets/photography/projects/botanic-gardens/08.jpg",
+            "assets/photography/projects/botanic-gardens/09.jpg",
+            "assets/photography/projects/botanic-gardens/10.jpg"
+          ],
+          "hidden": [],
+          "rows": [
+            [
+              "assets/photography/projects/botanic-gardens/07.jpg",
+              "assets/photography/projects/botanic-gardens/08.jpg"
+            ],
+            [
+              "assets/photography/projects/botanic-gardens/09.jpg",
+              "assets/photography/projects/botanic-gardens/10.jpg"
+            ]
+          ],
+          "frames": {
+            "assets/photography/projects/botanic-gardens/07.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 0,
+              "width": 66,
+              "rotation": 0
+            },
+            "assets/photography/projects/botanic-gardens/08.jpg": {
+              "span": 1,
+              "x": 78,
+              "y": 28,
+              "width": 22,
+              "rotation": 0
+            },
+            "assets/photography/projects/botanic-gardens/09.jpg": {
+              "span": 1,
+              "x": 18,
+              "y": 80,
+              "width": 74,
+              "rotation": 0
+            },
+            "assets/photography/projects/botanic-gardens/10.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 140,
+              "width": 40,
+              "rotation": 0
+            }
+          }
+        }
+      ]
+    },
+    "dreamcore-georgia": {
+      "background": "assets/photography/projects/dreamcore-georgia/07.jpg",
+      "transitionColor": "#92d0e8",
+      "layout": "square",
+      "uploads": [
+        {
+          "src": "assets/photography/uploads/dreamcore-georgia/2130905bd2c84ab7a580c0485a6bf8b5.jpg",
+          "section": 0,
+          "width": 2400,
+          "height": 1800,
+          "name": "57049efec191da493dfbc8c73afc5c0f.JPG"
+        },
+        {
+          "src": "assets/photography/uploads/dreamcore-georgia/c38f81c3ec494b43acb603e29c06b143.jpg",
+          "section": 0,
+          "width": 2400,
+          "height": 1800,
+          "name": "ad8c6f5f20dc52a55b5549f7c4c96a34.jpg"
+        },
+        {
+          "src": "assets/photography/uploads/dreamcore-georgia/ef95d69f281f4737872299935c68d4d4.jpg",
+          "section": 0,
+          "width": 2400,
+          "height": 1796,
+          "name": "IMG_2309.jpg"
+        },
+        {
+          "src": "assets/photography/uploads/dreamcore-georgia/56411aea963843efa3541ab1e327d604.jpg",
+          "section": 0,
+          "width": 2400,
+          "height": 1777,
+          "name": "IMG_2325.jpg"
+        }
+      ],
+      "texts": {
+        "title": {
+          "content": "a dream, about dream — 2025",
+          "font": "inherit",
+          "size": null,
+          "color": "inherit",
+          "bold": false,
+          "italic": false,
+          "align": "left",
+          "lineHeight": null,
+          "tracking": null
+        },
+        "subtitle": {
+          "content": "",
+          "font": "inherit",
+          "size": 12,
+          "color": "inherit",
+          "bold": false,
+          "italic": false,
+          "align": "left",
+          "lineHeight": null,
+          "tracking": null
+        },
+        "sections": [
+          {
+            "content": "",
+            "font": "inherit",
+            "size": 10,
+            "color": "inherit",
+            "bold": false,
+            "italic": false,
+            "align": "left",
+            "lineHeight": null,
+            "tracking": null
+          }
+        ]
+      },
+      "textBoxes": [],
+      "focalX": 50,
+      "focalY": 0,
+      "galleryWidth": 64,
+      "gap": 13,
+      "columns": 3,
+      "sections": [
+        {
+          "order": [
+            "assets/photography/projects/dreamcore-georgia/01.jpg",
+            "assets/photography/projects/dreamcore-georgia/03.jpg",
+            "assets/photography/projects/dreamcore-georgia/02.jpg",
+            "assets/photography/projects/dreamcore-georgia/05.jpg",
+            "assets/photography/projects/dreamcore-georgia/04.jpg",
+            "assets/photography/projects/dreamcore-georgia/06.jpg",
+            "assets/photography/projects/dreamcore-georgia/07.jpg",
+            "assets/photography/projects/dreamcore-georgia/08.jpg",
+            "assets/photography/uploads/dreamcore-georgia/2130905bd2c84ab7a580c0485a6bf8b5.jpg",
+            "assets/photography/uploads/dreamcore-georgia/c38f81c3ec494b43acb603e29c06b143.jpg"
+          ],
+          "hidden": [
+            "assets/photography/uploads/dreamcore-georgia/ef95d69f281f4737872299935c68d4d4.jpg",
+            "assets/photography/uploads/dreamcore-georgia/56411aea963843efa3541ab1e327d604.jpg"
+          ],
+          "rows": [
+            [
+              "assets/photography/projects/dreamcore-georgia/01.jpg",
+              "assets/photography/projects/dreamcore-georgia/03.jpg",
+              "assets/photography/projects/dreamcore-georgia/02.jpg"
+            ],
+            [
+              "assets/photography/projects/dreamcore-georgia/05.jpg"
+            ],
+            [
+              "assets/photography/projects/dreamcore-georgia/04.jpg",
+              "assets/photography/projects/dreamcore-georgia/06.jpg"
+            ],
+            [
+              "assets/photography/projects/dreamcore-georgia/07.jpg"
+            ],
+            [
+              "assets/photography/projects/dreamcore-georgia/08.jpg"
+            ],
+            [
+              "assets/photography/uploads/dreamcore-georgia/2130905bd2c84ab7a580c0485a6bf8b5.jpg"
+            ],
+            [
+              "assets/photography/uploads/dreamcore-georgia/c38f81c3ec494b43acb603e29c06b143.jpg"
+            ]
+          ],
+          "frames": {
+            "assets/photography/projects/dreamcore-georgia/01.jpg": {
+              "span": 1,
+              "x": 78,
+              "y": 328,
+              "width": 22,
+              "rotation": 0
+            },
+            "assets/photography/projects/dreamcore-georgia/02.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 0,
+              "width": 66,
+              "rotation": 0
+            },
+            "assets/photography/projects/dreamcore-georgia/03.jpg": {
+              "span": 1,
+              "x": 78,
+              "y": 28,
+              "width": 22,
+              "rotation": 0
+            },
+            "assets/photography/projects/dreamcore-georgia/04.jpg": {
+              "span": 1,
+              "x": 18,
+              "y": 80,
+              "width": 74,
+              "rotation": 0
+            },
+            "assets/photography/projects/dreamcore-georgia/05.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 140,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/dreamcore-georgia/06.jpg": {
+              "span": 1,
+              "x": 60,
+              "y": 160,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/dreamcore-georgia/07.jpg": {
+              "span": 1,
+              "x": 8,
+              "y": 220,
+              "width": 84,
+              "rotation": 0
+            },
+            "assets/photography/projects/dreamcore-georgia/08.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 300,
+              "width": 66,
+              "rotation": 0
+            },
+            "assets/photography/uploads/dreamcore-georgia/2130905bd2c84ab7a580c0485a6bf8b5.jpg": {
+              "span": 1,
+              "x": 5,
+              "y": 409,
+              "width": 45,
+              "rotation": 0
+            },
+            "assets/photography/uploads/dreamcore-georgia/c38f81c3ec494b43acb603e29c06b143.jpg": {
+              "span": 1,
+              "x": 5,
+              "y": 486.5,
+              "width": 45,
+              "rotation": 0
+            },
+            "assets/photography/uploads/dreamcore-georgia/ef95d69f281f4737872299935c68d4d4.jpg": {
+              "span": 1,
+              "x": 5,
+              "y": 564,
+              "width": 45,
+              "rotation": 0
+            },
+            "assets/photography/uploads/dreamcore-georgia/56411aea963843efa3541ab1e327d604.jpg": {
+              "span": 1,
+              "x": 5,
+              "y": 641.5,
+              "width": 45,
+              "rotation": 0
+            }
+          }
+        }
+      ]
+    },
+    "analog-photography": {
+      "background": "assets/photography/projects/analog-photography/07.jpg",
+      "transitionColor": "#fff995",
+      "layout": "natural",
+      "uploads": [],
+      "texts": {
+        "title": {
+          "content": "Analog Photography — 2022–present",
+          "font": "Arial",
+          "size": 35,
+          "color": "inherit",
+          "bold": true,
+          "italic": false,
+          "align": "left",
+          "lineHeight": null,
+          "tracking": null
+        },
+        "subtitle": {
+          "content": "",
+          "font": "inherit",
+          "size": 12,
+          "color": "inherit",
+          "bold": false,
+          "italic": false,
+          "align": "left",
+          "lineHeight": null,
+          "tracking": null
+        },
+        "sections": [
+          {
+            "content": "",
+            "font": "inherit",
+            "size": 10,
+            "color": "inherit",
+            "bold": false,
+            "italic": false,
+            "align": "left",
+            "lineHeight": null,
+            "tracking": null
+          }
+        ]
+      },
+      "textBoxes": [],
+      "focalX": 9,
+      "focalY": 70,
+      "galleryWidth": 66,
+      "gap": 16,
+      "columns": 3,
+      "sections": [
+        {
+          "order": [
+            "assets/photography/projects/analog-photography/08.jpg",
+            "assets/photography/projects/analog-photography/04.jpg",
+            "assets/photography/projects/analog-photography/03.jpg",
+            "assets/photography/projects/analog-photography/06.jpg",
+            "assets/photography/projects/analog-photography/02.jpg",
+            "assets/photography/projects/analog-photography/07.jpg",
+            "assets/photography/projects/analog-photography/01.jpg",
+            "assets/photography/projects/analog-photography/05.jpg"
+          ],
+          "hidden": [],
+          "rows": [
+            [
+              "assets/photography/projects/analog-photography/08.jpg"
+            ],
+            [
+              "assets/photography/projects/analog-photography/04.jpg",
+              "assets/photography/projects/analog-photography/03.jpg"
+            ],
+            [
+              "assets/photography/projects/analog-photography/06.jpg",
+              "assets/photography/projects/analog-photography/02.jpg",
+              "assets/photography/projects/analog-photography/07.jpg"
+            ],
+            [
+              "assets/photography/projects/analog-photography/01.jpg",
+              "assets/photography/projects/analog-photography/05.jpg"
+            ]
+          ],
+          "frames": {
+            "assets/photography/projects/analog-photography/01.jpg": {
+              "span": 1,
+              "x": 78,
+              "y": 328,
+              "width": 22,
+              "rotation": 0
+            },
+            "assets/photography/projects/analog-photography/02.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 0,
+              "width": 66,
+              "rotation": 0
+            },
+            "assets/photography/projects/analog-photography/03.jpg": {
+              "span": 1,
+              "x": 78,
+              "y": 28,
+              "width": 22,
+              "rotation": 0
+            },
+            "assets/photography/projects/analog-photography/04.jpg": {
+              "span": 1,
+              "x": 18,
+              "y": 80,
+              "width": 74,
+              "rotation": 0
+            },
+            "assets/photography/projects/analog-photography/05.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 140,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/analog-photography/06.jpg": {
+              "span": 1,
+              "x": 60,
+              "y": 160,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/analog-photography/07.jpg": {
+              "span": 1,
+              "x": 8,
+              "y": 220,
+              "width": 84,
+              "rotation": 0
+            },
+            "assets/photography/projects/analog-photography/08.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 300,
+              "width": 66,
+              "rotation": 0
+            }
+          }
+        }
+      ]
+    },
+    "kidcore-belfast": {
+      "background": "assets/photography/projects/kidcore-belfast/03.jpg",
+      "transitionColor": "#ff40ff",
+      "layout": "scattered",
+      "uploads": [
+        {
+          "src": "assets/photography/uploads/kidcore-belfast/a834db93a05d493f94e7680ce54efa98.jpg",
+          "section": 0,
+          "width": 1818,
+          "height": 2400,
+          "name": "tempImageLxkVhz.heic"
+        },
+        {
+          "src": "assets/photography/uploads/kidcore-belfast/55730467d1aa40c8b7d87cf792beba67.jpg",
+          "section": 0,
+          "width": 1818,
+          "height": 2400,
+          "name": "tempImageYs4hQD.heic"
+        }
+      ],
+      "texts": {
+        "title": {
+          "content": "Kidcore in Belfast — 2024",
+          "font": "Courier New",
+          "size": null,
+          "color": "#ff40ff",
+          "bold": true,
+          "italic": false,
+          "align": "left",
+          "lineHeight": 0.9,
+          "tracking": 0
+        },
+        "subtitle": {
+          "content": "",
+          "font": "inherit",
+          "size": 12,
+          "color": "inherit",
+          "bold": false,
+          "italic": false,
+          "align": "left",
+          "lineHeight": null,
+          "tracking": null
+        },
+        "sections": [
+          {
+            "content": "",
+            "font": "inherit",
+            "size": 10,
+            "color": "inherit",
+            "bold": false,
+            "italic": false,
+            "align": "left",
+            "lineHeight": null,
+            "tracking": null
+          }
+        ]
+      },
+      "textBoxes": [],
+      "focalX": 1,
+      "focalY": 96,
+      "galleryWidth": 68,
+      "gap": 16,
+      "columns": 3,
+      "sections": [
+        {
+          "order": [
+            "assets/photography/projects/kidcore-belfast/01.jpg",
+            "assets/photography/projects/kidcore-belfast/02.jpg",
+            "assets/photography/projects/kidcore-belfast/03.jpg",
+            "assets/photography/projects/kidcore-belfast/04.jpg",
+            "assets/photography/projects/kidcore-belfast/05.jpg",
+            "assets/photography/projects/kidcore-belfast/06.jpg",
+            "assets/photography/projects/kidcore-belfast/07.jpg",
+            "assets/photography/projects/kidcore-belfast/08.jpg"
+          ],
+          "hidden": [
+            "assets/photography/uploads/kidcore-belfast/a834db93a05d493f94e7680ce54efa98.jpg",
+            "assets/photography/uploads/kidcore-belfast/55730467d1aa40c8b7d87cf792beba67.jpg"
+          ],
+          "rows": [
+            [
+              "assets/photography/projects/kidcore-belfast/01.jpg",
+              "assets/photography/projects/kidcore-belfast/02.jpg",
+              "assets/photography/projects/kidcore-belfast/03.jpg"
+            ],
+            [
+              "assets/photography/projects/kidcore-belfast/04.jpg",
+              "assets/photography/projects/kidcore-belfast/05.jpg",
+              "assets/photography/projects/kidcore-belfast/06.jpg"
+            ],
+            [
+              "assets/photography/projects/kidcore-belfast/07.jpg",
+              "assets/photography/projects/kidcore-belfast/08.jpg"
+            ]
+          ],
+          "frames": {
+            "assets/photography/projects/kidcore-belfast/01.jpg": {
+              "span": 1,
+              "x": 45.31234866828086,
+              "y": 135.26392251815983,
+              "width": 52.26634382566586,
+              "rotation": 0
+            },
+            "assets/photography/projects/kidcore-belfast/02.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 0,
+              "width": 51.714285714285715,
+              "rotation": 0
+            },
+            "assets/photography/projects/kidcore-belfast/03.jpg": {
+              "span": 1,
+              "x": 13.426975243482234,
+              "y": 77.31272993174247,
+              "width": 22,
+              "rotation": 0
+            },
+            "assets/photography/projects/kidcore-belfast/04.jpg": {
+              "span": 1,
+              "x": 5.540936030250697,
+              "y": 102.001746983324,
+              "width": 44.236127273710174,
+              "rotation": 0
+            },
+            "assets/photography/projects/kidcore-belfast/05.jpg": {
+              "span": 1,
+              "x": 68.05695051826224,
+              "y": 36.407587711935534,
+              "width": 21.840193704600484,
+              "rotation": 0
+            },
+            "assets/photography/projects/kidcore-belfast/06.jpg": {
+              "span": 1,
+              "x": 55.24316926675069,
+              "y": 63.52839416951428,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/kidcore-belfast/07.jpg": {
+              "span": 1,
+              "x": 16.92838221946549,
+              "y": 197.98260414325262,
+              "width": 49.49636803874092,
+              "rotation": 0
+            },
+            "assets/photography/projects/kidcore-belfast/08.jpg": {
+              "span": 1,
+              "x": 11.259079903147692,
+              "y": 170.0887433385591,
+              "width": 16.484261501210653,
+              "rotation": 0
+            },
+            "assets/photography/uploads/kidcore-belfast/a834db93a05d493f94e7680ce54efa98.jpg": {
+              "span": 1,
+              "x": 5,
+              "y": 282.227156201364,
+              "width": 45,
+              "rotation": 0
+            },
+            "assets/photography/uploads/kidcore-belfast/55730467d1aa40c8b7d87cf792beba67.jpg": {
+              "span": 1,
+              "x": 48.14868804664723,
+              "y": 268.1819666969908,
+              "width": 45,
+              "rotation": 0
+            }
+          }
+        }
+      ]
+    },
+    "luna-luna": {
+      "background": "assets/photography/projects/luna-luna/10.jpg",
+      "transitionColor": "#fecb3e",
+      "layout": "natural",
+      "uploads": [],
+      "texts": {
+        "title": {
+          "content": "Luna Luna — 2024",
+          "font": "Trebuchet MS",
+          "size": null,
+          "color": "#fec700",
+          "bold": false,
+          "italic": true,
+          "align": "left",
+          "lineHeight": null,
+          "tracking": null
+        },
+        "subtitle": {
+          "content": "",
+          "font": "inherit",
+          "size": 12,
+          "color": "inherit",
+          "bold": false,
+          "italic": false,
+          "align": "left",
+          "lineHeight": null,
+          "tracking": null
+        },
+        "sections": [
+          {
+            "content": "",
+            "font": "inherit",
+            "size": 10,
+            "color": "inherit",
+            "bold": false,
+            "italic": false,
+            "align": "left",
+            "lineHeight": null,
+            "tracking": null
+          }
+        ]
+      },
+      "textBoxes": [],
+      "focalX": 50,
+      "focalY": 0,
+      "galleryWidth": 66,
+      "gap": 16,
+      "columns": 3,
+      "sections": [
+        {
+          "order": [
+            "assets/photography/projects/luna-luna/01.jpg",
+            "assets/photography/projects/luna-luna/11.jpg",
+            "assets/photography/projects/luna-luna/05.jpg",
+            "assets/photography/projects/luna-luna/06.jpg",
+            "assets/photography/projects/luna-luna/13.jpg",
+            "assets/photography/projects/luna-luna/10.jpg",
+            "assets/photography/projects/luna-luna/08.jpg",
+            "assets/photography/projects/luna-luna/09.jpg",
+            "assets/photography/projects/luna-luna/04.jpg",
+            "assets/photography/projects/luna-luna/12.jpg",
+            "assets/photography/projects/luna-luna/03.jpg",
+            "assets/photography/projects/luna-luna/02.jpg",
+            "assets/photography/projects/luna-luna/14.jpg",
+            "assets/photography/projects/luna-luna/15.jpg"
+          ],
+          "hidden": [
+            "assets/photography/projects/luna-luna/07.jpg"
+          ],
+          "rows": [
+            [
+              "assets/photography/projects/luna-luna/01.jpg",
+              "assets/photography/projects/luna-luna/11.jpg",
+              "assets/photography/projects/luna-luna/05.jpg"
+            ],
+            [
+              "assets/photography/projects/luna-luna/06.jpg",
+              "assets/photography/projects/luna-luna/13.jpg"
+            ],
+            [
+              "assets/photography/projects/luna-luna/10.jpg",
+              "assets/photography/projects/luna-luna/08.jpg",
+              "assets/photography/projects/luna-luna/09.jpg"
+            ],
+            [
+              "assets/photography/projects/luna-luna/04.jpg",
+              "assets/photography/projects/luna-luna/12.jpg"
+            ],
+            [
+              "assets/photography/projects/luna-luna/03.jpg",
+              "assets/photography/projects/luna-luna/02.jpg"
+            ],
+            [
+              "assets/photography/projects/luna-luna/14.jpg",
+              "assets/photography/projects/luna-luna/15.jpg"
+            ]
+          ],
+          "frames": {
+            "assets/photography/projects/luna-luna/01.jpg": {
+              "span": 1,
+              "x": 18,
+              "y": 680,
+              "width": 74,
+              "rotation": 0
+            },
+            "assets/photography/projects/luna-luna/02.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 0,
+              "width": 66,
+              "rotation": 0
+            },
+            "assets/photography/projects/luna-luna/03.jpg": {
+              "span": 1,
+              "x": 78,
+              "y": 28,
+              "width": 22,
+              "rotation": 0
+            },
+            "assets/photography/projects/luna-luna/04.jpg": {
+              "span": 1,
+              "x": 18,
+              "y": 80,
+              "width": 74,
+              "rotation": 0
+            },
+            "assets/photography/projects/luna-luna/05.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 140,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/luna-luna/06.jpg": {
+              "span": 1,
+              "x": 60,
+              "y": 160,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/luna-luna/07.jpg": {
+              "span": 1,
+              "x": 8,
+              "y": 220,
+              "width": 84,
+              "rotation": 0
+            },
+            "assets/photography/projects/luna-luna/08.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 300,
+              "width": 66,
+              "rotation": 0
+            },
+            "assets/photography/projects/luna-luna/09.jpg": {
+              "span": 1,
+              "x": 78,
+              "y": 328,
+              "width": 22,
+              "rotation": 0
+            },
+            "assets/photography/projects/luna-luna/10.jpg": {
+              "span": 1,
+              "x": 18,
+              "y": 380,
+              "width": 74,
+              "rotation": 0
+            },
+            "assets/photography/projects/luna-luna/11.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 440,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/luna-luna/12.jpg": {
+              "span": 1,
+              "x": 60,
+              "y": 460,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/luna-luna/13.jpg": {
+              "span": 1,
+              "x": 8,
+              "y": 520,
+              "width": 84,
+              "rotation": 0
+            },
+            "assets/photography/projects/luna-luna/14.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 600,
+              "width": 66,
+              "rotation": 0
+            },
+            "assets/photography/projects/luna-luna/15.jpg": {
+              "span": 1,
+              "x": 78,
+              "y": 628,
+              "width": 22,
+              "rotation": 0
+            }
+          }
+        }
+      ]
+    },
+    "australia-australia": {
+      "background": "assets/photography/projects/australia-australia/06.jpg",
+      "transitionColor": "#ffe4a8",
+      "layout": "natural",
+      "uploads": [],
+      "texts": {
+        "title": {
+          "content": "Australia, Australia — 2025",
+          "font": "Times New Roman",
+          "size": null,
+          "color": "inherit",
+          "bold": false,
+          "italic": false,
+          "align": "left",
+          "lineHeight": null,
+          "tracking": null
+        },
+        "subtitle": {
+          "content": "",
+          "font": "inherit",
+          "size": 12,
+          "color": "inherit",
+          "bold": false,
+          "italic": false,
+          "align": "left",
+          "lineHeight": null,
+          "tracking": null
+        },
+        "sections": [
+          {
+            "content": "",
+            "font": "inherit",
+            "size": 10,
+            "color": "inherit",
+            "bold": false,
+            "italic": false,
+            "align": "left",
+            "lineHeight": null,
+            "tracking": null
+          }
+        ]
+      },
+      "textBoxes": [],
+      "focalX": 50,
+      "focalY": 0,
+      "galleryWidth": 61,
+      "gap": 16,
+      "columns": 3,
+      "sections": [
+        {
+          "order": [
+            "assets/photography/projects/australia-australia/03.jpg",
+            "assets/photography/projects/australia-australia/04.jpg",
+            "assets/photography/projects/australia-australia/12.jpg",
+            "assets/photography/projects/australia-australia/13.jpg",
+            "assets/photography/projects/australia-australia/07.jpg",
+            "assets/photography/projects/australia-australia/02.jpg",
+            "assets/photography/projects/australia-australia/09.jpg",
+            "assets/photography/projects/australia-australia/11.jpg",
+            "assets/photography/projects/australia-australia/08.jpg",
+            "assets/photography/projects/australia-australia/10.jpg",
+            "assets/photography/projects/australia-australia/05.jpg",
+            "assets/photography/projects/australia-australia/06.jpg",
+            "assets/photography/projects/australia-australia/14.jpg"
+          ],
+          "hidden": [
+            "assets/photography/projects/australia-australia/01.jpg",
+            "assets/photography/projects/australia-australia/15.jpg"
+          ],
+          "rows": [
+            [
+              "assets/photography/projects/australia-australia/03.jpg",
+              "assets/photography/projects/australia-australia/04.jpg"
+            ],
+            [
+              "assets/photography/projects/australia-australia/12.jpg",
+              "assets/photography/projects/australia-australia/13.jpg",
+              "assets/photography/projects/australia-australia/07.jpg"
+            ],
+            [
+              "assets/photography/projects/australia-australia/02.jpg",
+              "assets/photography/projects/australia-australia/09.jpg"
+            ],
+            [
+              "assets/photography/projects/australia-australia/11.jpg"
+            ],
+            [
+              "assets/photography/projects/australia-australia/08.jpg",
+              "assets/photography/projects/australia-australia/10.jpg",
+              "assets/photography/projects/australia-australia/05.jpg"
+            ],
+            [
+              "assets/photography/projects/australia-australia/06.jpg",
+              "assets/photography/projects/australia-australia/14.jpg"
+            ]
+          ],
+          "frames": {
+            "assets/photography/projects/australia-australia/01.jpg": {
+              "span": 1,
+              "x": 18,
+              "y": 680,
+              "width": 74,
+              "rotation": 0
+            },
+            "assets/photography/projects/australia-australia/02.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 0,
+              "width": 66,
+              "rotation": 0
+            },
+            "assets/photography/projects/australia-australia/03.jpg": {
+              "span": 1,
+              "x": 78,
+              "y": 28,
+              "width": 22,
+              "rotation": 0
+            },
+            "assets/photography/projects/australia-australia/04.jpg": {
+              "span": 1,
+              "x": 18,
+              "y": 80,
+              "width": 74,
+              "rotation": 0
+            },
+            "assets/photography/projects/australia-australia/05.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 140,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/australia-australia/06.jpg": {
+              "span": 1,
+              "x": 60,
+              "y": 160,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/australia-australia/07.jpg": {
+              "span": 1,
+              "x": 8,
+              "y": 220,
+              "width": 84,
+              "rotation": 0
+            },
+            "assets/photography/projects/australia-australia/08.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 300,
+              "width": 66,
+              "rotation": 0
+            },
+            "assets/photography/projects/australia-australia/09.jpg": {
+              "span": 1,
+              "x": 78,
+              "y": 328,
+              "width": 22,
+              "rotation": 0
+            },
+            "assets/photography/projects/australia-australia/10.jpg": {
+              "span": 1,
+              "x": 18,
+              "y": 380,
+              "width": 74,
+              "rotation": 0
+            },
+            "assets/photography/projects/australia-australia/11.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 440,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/australia-australia/12.jpg": {
+              "span": 1,
+              "x": 60,
+              "y": 460,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/australia-australia/13.jpg": {
+              "span": 1,
+              "x": 8,
+              "y": 520,
+              "width": 84,
+              "rotation": 0
+            },
+            "assets/photography/projects/australia-australia/14.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 600,
+              "width": 66,
+              "rotation": 0
+            },
+            "assets/photography/projects/australia-australia/15.jpg": {
+              "span": 1,
+              "x": 78,
+              "y": 628,
+              "width": 22,
+              "rotation": 0
+            }
+          }
+        }
+      ]
+    },
+    "tai-yuan-road": {
+      "background": "assets/photography/projects/tai-yuan-road/01.jpg",
+      "transitionColor": "#ffaa96",
+      "layout": "scattered",
+      "uploads": [],
+      "texts": {
+        "title": {
+          "content": "No. 190, Tai Yuan Road — 2025",
+          "font": "Times New Roman",
+          "size": null,
+          "color": "inherit",
+          "bold": false,
+          "italic": true,
+          "align": "left",
+          "lineHeight": null,
+          "tracking": null
+        },
+        "subtitle": {
+          "content": "",
+          "font": "inherit",
+          "size": 12,
+          "color": "inherit",
+          "bold": false,
+          "italic": false,
+          "align": "left",
+          "lineHeight": null,
+          "tracking": null
+        },
+        "sections": [
+          {
+            "content": "",
+            "font": "inherit",
+            "size": 10,
+            "color": "inherit",
+            "bold": false,
+            "italic": false,
+            "align": "left",
+            "lineHeight": null,
+            "tracking": null
+          }
+        ]
+      },
+      "textBoxes": [],
+      "focalX": 50,
+      "focalY": 66,
+      "galleryWidth": 66,
+      "gap": 16,
+      "columns": 3,
+      "sections": [
+        {
+          "order": [
+            "assets/photography/projects/tai-yuan-road/02.jpg",
+            "assets/photography/projects/tai-yuan-road/03.jpg",
+            "assets/photography/projects/tai-yuan-road/04.jpg",
+            "assets/photography/projects/tai-yuan-road/06.jpg",
+            "assets/photography/projects/tai-yuan-road/05.jpg",
+            "assets/photography/projects/tai-yuan-road/07.jpg",
+            "assets/photography/projects/tai-yuan-road/08.jpg",
+            "assets/photography/projects/tai-yuan-road/09.jpg",
+            "assets/photography/projects/tai-yuan-road/01.jpg"
+          ],
+          "hidden": [],
+          "rows": [
+            [
+              "assets/photography/projects/tai-yuan-road/02.jpg",
+              "assets/photography/projects/tai-yuan-road/03.jpg"
+            ],
+            [
+              "assets/photography/projects/tai-yuan-road/04.jpg",
+              "assets/photography/projects/tai-yuan-road/06.jpg"
+            ],
+            [
+              "assets/photography/projects/tai-yuan-road/05.jpg",
+              "assets/photography/projects/tai-yuan-road/07.jpg"
+            ],
+            [
+              "assets/photography/projects/tai-yuan-road/08.jpg",
+              "assets/photography/projects/tai-yuan-road/09.jpg"
+            ],
+            [
+              "assets/photography/projects/tai-yuan-road/01.jpg"
+            ]
+          ],
+          "frames": {
+            "assets/photography/projects/tai-yuan-road/01.jpg": {
+              "span": 1,
+              "x": 2.6563270292083843,
+              "y": 365.8517112754401,
+              "width": 74,
+              "rotation": 0
+            },
+            "assets/photography/projects/tai-yuan-road/02.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 0,
+              "width": 66,
+              "rotation": 0
+            },
+            "assets/photography/projects/tai-yuan-road/03.jpg": {
+              "span": 1,
+              "x": 78,
+              "y": 21.093093093093096,
+              "width": 22,
+              "rotation": 0
+            },
+            "assets/photography/projects/tai-yuan-road/04.jpg": {
+              "span": 1,
+              "x": 16.64864864864865,
+              "y": 63.033033033033036,
+              "width": 74,
+              "rotation": 0
+            },
+            "assets/photography/projects/tai-yuan-road/05.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 124.83483483483484,
+              "width": 40,
+              "rotation": 0
+            },
+            "assets/photography/projects/tai-yuan-road/06.jpg": {
+              "span": 1,
+              "x": 5.409695409695408,
+              "y": 191.4104661562289,
+              "width": 100,
+              "rotation": 0
+            },
+            "assets/photography/projects/tai-yuan-road/07.jpg": {
+              "span": 1,
+              "x": 50.26999396490922,
+              "y": 148,
+              "width": 40.90072639225182,
+              "rotation": 0
+            },
+            "assets/photography/projects/tai-yuan-road/08.jpg": {
+              "span": 1,
+              "x": 0,
+              "y": 268.0729155305426,
+              "width": 66,
+              "rotation": 0
+            },
+            "assets/photography/projects/tai-yuan-road/09.jpg": {
+              "span": 1,
+              "x": 44.51651651651652,
+              "y": 313.8858858858859,
+              "width": 61.78978978978979,
+              "rotation": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+}

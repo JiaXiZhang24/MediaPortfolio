@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Five glass ball studies — Cathy</title>
+  <link rel="stylesheet" href="glass-ball-demos.css">
+</head>
+<body>
+  <header class="masthead">
+    <a href="../alt/alt-photography.html">● Photography</a>
+    <span>Reflection studies / preview only</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">01 — 05 / Glass studies</p><h1>Five ways to catch the light.</h1></div>
+      <div class="controls">
+        <label for="photo">Photograph</label>
+        <select id="photo">
+          <option value="australia-australia">Australia, Australia</option>
+          <option value="botanic-gardens">Botanic Gardens</option>
+          <option value="kidcore-belfast">Kidcore in Belfast</option>
+          <option value="analog-photography">Analog Photography</option>
+          <option value="tai-yuan-road">Tai Yuan Road</option>
+          <option value="war-2026">War, 2026</option>
+          <option value="dreamcore-georgia">Georgia</option>
+          <option value="luna-luna">Luna Luna</option>
+        </select>
+        <button id="motion" type="button">Pause motion</button>
+      </div>
+    </section>
+    <p class="guide" id="status" role="status">Same photograph in every study. Click a ball to inspect it larger.</p>
+    <section class="studies" aria-label="Five glass ball effects">
+      <article class="study">
+        <div class="study-heading"><span>01</span><h2>Studio glass</h2><span class="tag">Closest to reference</span></div>
+        <button class="ball" data-effect="0" aria-label="Enlarge 1, Studio glass"><img alt="Australia, Australia" src="../assets/photography/projects/australia-australia/cover.jpg"></button>
+        <p>Two broad, curved white softbox reflections. Clear, gently refracted glass.</p>
+      </article>
+      <article class="study">
+        <div class="study-heading"><span>02</span><h2>Crystal arcs</h2></div>
+        <button class="ball" data-effect="1" aria-label="Enlarge 2, Crystal arcs"><img alt="Australia, Australia" src="../assets/photography/projects/australia-australia/cover.jpg"></button>
+        <p>Sharper crescents close to the edge. Brighter glass with a clearer photograph.</p>
+      </article>
+      <article class="study">
+        <div class="study-heading"><span>03</span><h2>Prismatic studio</h2></div>
+        <button class="ball" data-effect="2" aria-label="Enlarge 3, Prismatic studio"><img alt="Australia, Australia" src="../assets/photography/projects/australia-australia/cover.jpg"></button>
+        <p>Curved white panels with separated rainbow fringes and a luminous rim.</p>
+      </article>
+      <article class="study">
+        <div class="study-heading"><span>04</span><h2>Opal glass</h2></div>
+        <button class="ball" data-effect="3" aria-label="Enlarge 4, Opal glass"><img alt="Australia, Australia" src="../assets/photography/projects/australia-australia/cover.jpg"></button>
+        <p>Wide pearly reflections, softer focus and a translucent milky surface.</p>
+      </article>
+      <article class="study">
+        <div class="study-heading"><span>05</span><h2>Radiant lens</h2></div>
+        <button class="ball" data-effect="4" aria-label="Enlarge 5, Radiant lens"><img alt="Australia, Australia" src="../assets/photography/projects/australia-australia/cover.jpg"></button>
+        <p>Studio reflections blended with radial light streaks and a faint prism glow.</p>
+      </article>
+      <aside class="comparison-note"><p class="eyebrow">Compare the reflections</p><h2>Same image.<br>Different glass.</h2><p>All five have moving light, with no cast shadows or dark shaded outlines.</p><p>Try a second photograph to compare the highlights against different colors.</p><span>The portfolio is unchanged.</span></aside>
+    </section>
+  </main>
+  <section id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="detail-head"><div><p class="eyebrow" id="detail-number"></p><h2 id="detail-title"></h2></div><button id="close" type="button">Close ×</button></div>
+    <button class="ball detail-ball" data-effect="0" aria-label="Glass ball preview"><img alt="Australia, Australia" src="../assets/photography/projects/australia-australia/cover.jpg"></button>
+    <div class="detail-foot"><button id="previous" type="button">← Previous</button><p id="detail-caption"></p><button id="next" type="button">Next →</button></div>
+  </section>
+  <script type="module" src="glass-ball-demos.js"></script>
+</body>
+</html>

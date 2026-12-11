@@ -17,6 +17,7 @@
 
   function createOverlay() {
     if (overlay) return;
+    document.documentElement.classList.add("page-transition-running");
     overlay = document.createElement("div");
     overlay.className = "page-transition-overlay";
     overlay.setAttribute("aria-hidden", "true");
@@ -105,7 +106,7 @@
       await new Promise((resolve) => document.addEventListener("DOMContentLoaded", resolve, { once: true }));
     }
     const path = window.location.pathname;
-    if (path.endsWith("photography.html")) {
+    if (path.endsWith("photography.html") || path.endsWith("photography-glass-ball-orbit.html")) {
       await waitForCondition(() => document.querySelector("#loadStatus")?.hidden === true || document.querySelector("#loadStatus")?.textContent.includes("could not"));
     } else if (path.endsWith("videography.html")) {
       await waitForCondition(() => Boolean(document.querySelector(".dither-background[data-ready='true']")));
@@ -133,11 +134,12 @@
     if (reducedMotion.matches) {
       maskCircle.setAttribute("r", String(Math.hypot(window.innerWidth / 2, window.innerHeight / 2) + 4));
     } else {
-      await animateHole(0, Math.hypot(window.innerWidth / 2, window.innerHeight / 2) + 4, 780);
+      await animateHole(0, Math.hypot(window.innerWidth / 2, window.innerHeight / 2) + 4, 900);
     }
     overlayVisible = false;
     overlay.remove();
     overlay = null;
+    document.documentElement.classList.remove("page-transition-running");
   }
 
   async function leave(url) {
@@ -166,6 +168,7 @@
       overlay?.remove();
       overlay = null;
       document.documentElement.classList.remove("page-transition-pending");
+      document.documentElement.classList.remove("page-transition-running");
     }
   });
 

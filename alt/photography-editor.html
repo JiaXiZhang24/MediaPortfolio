@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" class="alt-site" data-portfolio-version="alt-1-editor">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <base href="../" />
+  <title>[ALT 1 EDITOR] Photography — Cathy Zhang</title>
+  <link rel="stylesheet" href="photography.css" />
+  <link rel="stylesheet" href="alt/photography-project.css?v=20261101-9" />
+  <link rel="stylesheet" href="alt/photography-layouts.css?v=20261018-1" />
+  <link rel="stylesheet" href="alt/photography-editor.css?v=20261018-13" />
+  <link rel="stylesheet" href="alt/photography-editor-extras.css?v=20261101-9" />
+  <link rel="stylesheet" href="alt/photography-opening.css?v=20261101-9" />
+  <script src="alt/photography-layout-engine.js?v=20261018-20" defer></script>
+  <script src="alt/photography-editor-extras.js?v=20261018-20" defer></script>
+  <script src="alt/photography-editor.js?v=20261018-14" defer></script>
+</head>
+<body class="exhibition-open editor-app">
+  <header class="editor-toolbar">
+    <div><span class="desk-mark">+</span><strong>Photography</strong><span class="desk-label"> / Layout desk</span></div>
+    <div class="toolbar-actions">
+      <button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button>
+      <a id="previewLink" href="alt/alt-photography.html" target="_blank" rel="noopener">View portfolio ↗</a>
+      <button id="save" class="primary" disabled>Save changes</button>
+    </div>
+  </header>
+  <main class="editor-workspace">
+    <aside class="editor-sidebar" aria-label="Layout controls">
+      <label class="control-label" for="projectPicker">Project</label>
+      <select id="projectPicker" disabled></select>
+      <p id="layoutDescription" class="control-help"></p>
+      <section class="control-group">
+        <label class="control-label" for="layoutStyle">Layout style</label>
+        <select id="layoutStyle"><option value="natural">Grid — original photo shapes</option><option value="square">Square grid</option><option value="scattered">Free layout</option></select>
+        <label class="control-label" for="uploadSection">Add photos to</label>
+        <select id="uploadSection"></select>
+        <div class="button-pair"><button id="uploadPhotos">Upload photos</button><button id="managePhotos">Manage photos</button></div>
+        <button id="photoDropZone" class="photo-drop-zone" aria-describedby="photoDropDestination"><span>Drop photos here</span><small id="photoDropDestination">Or click to choose files</small></button>
+        <input id="photoFiles" type="file" accept="image/*,.heic,.heif" multiple hidden />
+        <p class="control-help" id="uploadHelp">Upload local photographs. Removed photos can be restored in Manage photos.</p>
+      </section>
+      <details class="control-group" id="textTools">
+        <summary>Text and text boxes</summary>
+        <label class="control-label" for="textTarget">Text to edit</label><select id="textTarget"></select>
+        <div class="button-pair"><button id="addTextBox">Add text box</button><button id="removeTextBox" disabled>Remove box</button></div>
+        <label class="control-label" for="textContent">Text content</label><textarea id="textContent" rows="4" maxlength="5000"></textarea>
+        <button id="applyText">Apply text</button>
+        <label class="control-label" for="textFont">Font</label><select id="textFont"><option value="inherit">Page default</option><option>Arial</option><option>Helvetica</option><option>Times New Roman</option><option>Georgia</option><option>Courier New</option><option>Verdana</option><option>Trebuchet MS</option></select>
+        <div class="number-pair"><label>Size px<input id="textSize" type="number" min="8" max="160" placeholder="Auto" /></label><label>Color<input id="textColor" type="color" value="#ffffff" /></label></div>
+        <div class="text-emphasis"><label><input id="textBold" type="checkbox" /> Bold</label><label><input id="textItalic" type="checkbox" /> Italic</label></div>
+        <label class="control-label" for="textAlign">Alignment</label><select id="textAlign"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select>
+        <div class="number-pair"><label>Line height<input id="textLineHeight" type="number" min="0.9" max="3" step="0.1" placeholder="Auto" /></label><label>Letter spacing px<input id="textTracking" type="number" min="-5" max="20" step="0.2" placeholder="Auto" /></label></div>
+        <div id="textBoxPosition" hidden>
+          <label class="control-label" for="textAnchor">Place text on</label><select id="textAnchor"><option value="opening">Opening view</option><option value="gallery">Gallery</option></select>
+          <div class="number-pair"><label>Text left %<input id="textX" type="number" min="0" max="95" step="0.5" /></label><label>Text top %<input id="textY" type="number" min="0" max="2000" step="0.5" /></label></div>
+          <label class="control-label" for="textWidth">Text box width %</label><input id="textWidth" type="range" min="5" max="100" />
+          <p class="control-help">Drag the box to move it. Drag its corner to resize. Positions are relative to the page area.</p>
+        </div>
+      </details>
+      <section class="control-group">
+        <h2>Background</h2>
+        <button id="backgroundPicker" class="background-button" aria-label="Choose background photograph"><img id="backgroundThumb" alt="Current background" /><span>Choose photograph ↗</span></button>
+        <div class="control-row"><label for="focalX">Horizontal crop</label><input id="focalX" type="range" min="0" max="100" value="50" /></div>
+        <div class="control-row"><label for="focalY">Vertical crop</label><input id="focalY" type="range" min="0" max="100" value="50" /></div>
+      </section>
+      <section class="control-group">
+        <h2>Transition line</h2>
+        <div class="line-color-controls">
+          <input id="transitionColor" type="color" value="#555555" aria-label="Transition line color" />
+          <input id="transitionColorHex" type="text" value="#555555" maxlength="7" spellcheck="false" aria-label="Transition line hex color" />
+        </div>
+        <div id="transitionColorSample" class="line-color-sample" hidden aria-hidden="true"></div>
+        <p class="control-help" id="transitionColorHelp">Automatic accent. Pick a color to override it for this project.</p>
+        <button id="automaticTransitionColor" class="automatic-line-color" disabled>Use automatic color</button>
+      </section>
+      <section class="control-group">
+        <h2>Gallery</h2>
+        <div class="control-row"><label for="galleryWidth">Width <output id="widthValue">66%</output></label><input id="galleryWidth" type="range" min="40" max="76" value="66" /></div>
+        <div class="control-row" id="gapControl"><label for="gap">Spacing <output id="gapValue">16 px</output></label><input id="gap" type="range" min="0" max="60" value="16" /></div>
+        <div class="control-row" id="columnsControl"><label for="columns">Square columns</label><select id="columns"><option>2</option><option selected>3</option><option>4</option></select></div>
+      </section>
+      <section class="control-group" id="photoInspector" hidden>
+        <h2>Selected photograph <span id="selectedNumber"></span></h2>
+        <img id="selectedThumb" class="selected-thumb" alt="Selected photograph" />
+        <button id="useBackground">Use as background</button>
+        <button id="removePhoto">Remove photo</button>
+        <div class="button-pair"><button id="earlier">← Earlier</button><button id="later">Later →</button></div>
+        <div id="naturalControls">
+          <label class="control-label" for="rowCount">Photographs in this row</label>
+          <select id="rowCount"><option value="1">1 — full width</option><option value="2">2 — larger photos</option><option value="3">3 — smaller photos</option></select>
+          <p class="control-help">Row edges stay aligned. Photos retain their original proportions.</p>
+        </div>
+        <div id="squareControls"><label class="control-label" for="squareSpan">Square size</label><select id="squareSpan"><option value="1">1 cell</option><option value="2">2 × 2 cells</option><option value="3">3 × 3 cells</option><option value="4">4 × 4 cells</option></select></div>
+        <div id="freeControls">
+          <p class="control-help">Drag a photo to move it. Drag its bottom-right handle to resize. Overlap photos freely.</p>
+          <div class="number-pair"><label>Left %<input id="freeX" type="number" min="0" max="95" step="0.5" /></label><label>Top %<input id="freeY" type="number" min="0" max="2000" step="0.5" /></label></div>
+          <label class="control-label" for="freeWidth">Photo width %</label><input id="freeWidth" type="range" min="5" max="100" />
+          <label class="control-label" for="rotation">Rotation °</label><input id="rotation" type="range" min="-45" max="45" />
+          <div class="button-pair"><button id="sendBack">Send to back</button><button id="bringFront">Bring to front</button></div>
+        </div>
+      </section>
+      <section class="control-group utilities">
+        <button id="resetProject">Reset this project</button>
+        <div class="button-pair"><button id="export">Export settings</button><button id="import">Import settings</button></div>
+        <input id="importFile" type="file" accept="application/json,.json" hidden />
+      </section>
+    </aside>
+    <section class="editor-canvas" aria-label="Photography layout preview">
+      <div class="canvas-toolbar"><span id="projectTitle">Loading photographs…</span><div><button id="galleryMode" aria-pressed="true">Gallery</button><button id="openingMode" aria-pressed="false">Opening view</button></div></div>
+      <p id="interactionHint" class="interaction-hint">Select a photograph to edit it. Drag to change its order.</p>
+      <div class="preview-scroll" id="previewScroll">
+        <div class="preview-background" id="previewBackground" aria-hidden="true"></div>
+        <div class="editor-scene" id="editorScene">
+          <div class="editor-opening"><span>Photography series</span><h1 id="openingTitle"></h1></div>
+          <div class="project-sections" id="editorSections"></div>
+        </div>
+      </div>
+      <footer class="editor-status"><span id="status" role="status">Loading editor…</span><span id="selectionHint">Saved changes appear on the portfolio after refresh.</span></footer>
+    </section>
+  </main>
+  <dialog id="backgroundDialog" aria-labelledby="backgroundTitle"><header><h2 id="backgroundTitle">Choose a background</h2><button id="closeBackground" aria-label="Close background chooser">×</button></header><div id="backgroundChoices"></div></dialog>
+  <dialog id="photoLibraryDialog" aria-labelledby="photoLibraryTitle"><header><h2 id="photoLibraryTitle">Project photos</h2><button id="closePhotoLibrary" aria-label="Close photo library">×</button></header><p>Remove photos from this project or restore them. Original files stay available.</p><div id="photoLibraryChoices"></div></dialog>
+</body>
+</html>

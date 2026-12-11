@@ -1,0 +1,46 @@
+/* Shared monochrome accents and print-like navigation marks. */
+:root:not(.alt-two) .primary-nav .is-current::before,
+:root:not(.alt-two) .alt-home-nav .is-current::before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  width: 2px;
+  height: 2px;
+  border-radius: 0;
+  background: #111;
+  box-shadow: 0 -3px #111, 3px 0 #111, 0 3px #111, -3px 0 #111;
+  transform: translateY(-50%);
+}
+
+:root .project-list { align-items: flex-start; }
+:root .project-list button { text-align: left; }
+:root .project-count { justify-content: flex-start; }
+:root .project-list button:hover,
+:root .project-list button:focus-visible { transform: none; }
+
+/* Size the index to its longest label, then anchor it to the navigation rule. */
+@media (min-width: 761px) {
+  :root:not(.alt-two) .atlas-index,
+  :root:not(.alt-two) .detail-index,
+  :root:not(.alt-two) .video-page--alternate .project-index {
+    width: max-content;
+    max-width: min(250px, 24vw);
+  }
+  :root:not(.alt-site) .atlas-index,
+  :root:not(.alt-site) .detail-index,
+  :root:not(.alt-site) .video-page--alternate .project-index {
+    right: 2.4vw;
+  }
+}
+
+.alt-site .zine-experience::before { display: none; }
+.fragment { height: auto; }
+.book-stage .page-hit { pointer-events: none; }
+
+.dither-layer { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
+.alt-site .dither-layer { opacity: .68; }
+.alt-two .dither-layer { opacity: .46; }
+:root .dither-layer .dither-background.is-visible { opacity: 1; }
+.dither-layer .dither-background { transition: opacity 900ms ease-in-out; }

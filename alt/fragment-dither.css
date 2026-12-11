@@ -1,0 +1,14 @@
+/* Only the first alternate graphic-design page loads this treatment. */
+.alt-site .fragment { height: auto; }
+
+.fragment-dither-pending .fragment:not([data-dither-ready]) {
+  visibility: hidden;
+}
+
+.alt-site .fragment[data-dither-ready="true"] {
+  opacity: 0.76;
+}
+
+@media (max-width: 760px) {
+  .alt-site .fragment[data-dither-ready="true"] { opacity: 0.42; }
+}

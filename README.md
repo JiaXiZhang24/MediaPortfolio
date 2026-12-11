@@ -1,6 +1,13 @@
 # Cathy Zhang Portfolio
 
-Open `index.html` in a browser to preview the homepage.
+See [Portfolio versions and file names](PORTFOLIO-VERSIONS.md) to distinguish the original portfolio and Alt 1. The alternate pages use explicit `alt/alt-*.html` names.
+
+The public site is https://JiaXiZhang24.github.io/MediaPortfolio/.
+`index.html` opens the current continuous portfolio at `alt/alt-home.html`, preserving query parameters and section links. The previous homepage remains at `original-home.html`.
+
+GitHub Pages publishes the root of the `main` branch. Commit and push changes in this folder to update the site; verify the Pages deployment before sharing. The static public site does not need the local preview server running. Keep private source media and recovery ZIPs outside this repository.
+
+The December 11 version includes the loading percentage screen, saved photography layouts, short films, two full-color floating design carousels, research and internships, and About.
 
 ## Included
 

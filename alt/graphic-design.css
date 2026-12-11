@@ -1,0 +1,20 @@
+/* Book and title proportions for the first alternate graphic design page. */
+.alt-site .zine-experience,
+.alt-site .book-stage { overflow: visible; }
+.alt-site .zine-heading { width: min(24vw, 350px); }
+.alt-site .zine-heading h1 { font-size: clamp(34px, 4vw, 64px); }
+.alt-site .book-stage {
+  width: min(68vw, 1040px);
+  height: clamp(470px, 80vh, 840px);
+  transform: translate(12vw, 2vh);
+}
+@media (max-width: 760px) {
+  .alt-site .zine-heading { width: 90vw; }
+  .alt-site .zine-heading h1 { font-size: clamp(28px, 6vw, 42px); }
+  .alt-site .book-stage {
+    width: 100vw;
+    height: min(72vh, 660px);
+    min-height: 410px;
+    transform: translateY(58px);
+  }
+}

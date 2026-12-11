@@ -1,0 +1,14 @@
+.has-custom-layout .project-sections { width: var(--custom-gallery-width) !important; }
+.has-custom-layout .photo-grid, .has-custom-layout .photo-row { gap: var(--gallery-gap) !important; }
+.has-custom-layout .project-section { container-type: inline-size; }
+.has-custom-layout .project-sections,.has-custom-layout .project-view__heading,.has-custom-layout .editor-opening { position:relative; container-type:inline-size; }
+.portfolio-subtitle { margin:16px 0 0; max-width:100%; }
+.portfolio-text-layer { position:absolute; inset:0; pointer-events:none; z-index:70; }
+.portfolio-text-box { position:absolute; pointer-events:auto; overflow-wrap:anywhere; padding:3px; }
+.exhibition-open .has-custom-layout[data-layout="square"] .photo-grid { display: grid; align-items: stretch; }
+.exhibition-open .has-custom-layout[data-layout="square"] .photo-item { width: 100%; height: 100%; aspect-ratio: 1; }
+.exhibition-open .has-custom-layout[data-layout="scattered"] .photo-grid { display: block; position: relative; }
+.exhibition-open .has-custom-layout[data-layout="scattered"] .photo-item { position: absolute; margin: 0 !important; grid-column: auto !important; transform-origin: center; }
+@media (max-width:760px) {
+  .has-custom-layout .project-sections { width: 90% !important; }
+}

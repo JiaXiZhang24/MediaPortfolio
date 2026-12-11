@@ -1,0 +1,114 @@
+PHOTOGRAPHY EDITOR GUIDE
+
+Use this guide to reopen and use the layout editor for the first alternate photography portfolio. The editor runs on this Mac and saves settings into the local portfolio folder.
+
+OPEN THE EDITOR
+
+1. If the editor is already running, open the address below. After a restart, start it again with the following steps.
+
+2. Press Command + Space, type Terminal, and press Return.
+
+3. Copy this entire command into Terminal, including the quotation marks, and press Return. You can run it from any folder.
+
+python3 "/Users/cathyzhang/Documents/Codex/2026-07-20/hi-2/outputs/portfolio-home/photography-editor-server.py"
+
+4. Leave Terminal running. Open Safari or another browser and paste this address. Bookmark it for next time.
+
+http://127.0.0.1:4174/alt/photography-editor.html
+
+Keep the Terminal window open while editing. To stop the editor later, return to that Terminal window and press Control + C.
+
+EDIT YOUR PHOTOGRAPHS
+
+- Choose a project from the Project menu. Botanic Gardens keeps Kew Garden and Shanghai Botanic Garden as separate sections.
+
+- For backgrounds, click Choose photograph, or select a photo and click Use as background. Horizontal crop and Vertical crop change which part of the background is visible.
+
+- For aligned galleries, drag photos to reorder them within their section. Select a photo and change Photographs in this row to resize the row. Photos retain their original proportions.
+
+- War, 2026 and Georgia use square frames by default. Adjust Square columns or select a photo and change Square size. Larger squares occupy multiple grid cells.
+
+- Tai Yuan Road allows free positioning. Drag photos to move them and drag a bottom-right handle to resize. Use rotation and layer controls to turn or overlap them. Arrow keys move a selected photo; Shift + arrow moves it farther.
+
+Gallery opens the photos directly for editing. Opening view previews the background and title visitors see first; scroll down to reach the gallery. These buttons only change the preview.
+
+SAVE AND CHECK YOUR CHANGES
+
+Click Save changes, then wait for the saved message. Click View portfolio and refresh that page if needed. Save updates the local alternate photography page. It does not publish changes to GitHub.
+
+FIND THE FILES AGAIN
+
+The editor, settings, and these guides are kept in this portfolio folder:
+
+/Users/cathyzhang/Documents/Codex/2026-07-20/hi-2/outputs/portfolio-home
+
+Files inside that folder
+
+- alt/photography-editor.html opens the editor interface. Use the local website address under OPEN THE EDITOR for direct saving rather than double-clicking this HTML file.
+
+- photography-editor-server.py starts the editor and its file-saving service.
+
+- alt/photography-layouts.json stores saved backgrounds, order, sizes, positions, photo visibility, layout styles, and text. Keep this file with the portfolio.
+
+- alt/photography.html is the first alternate photography page.
+
+- Photography Editor Guide.txt and Photography Editor Guide.docx are the plain-text and Word copies of this guide.
+
+UNDO AND BACKUPS
+
+Undo and Redo work during the current editing session. Reset this project restores its default layout; save afterward if you want to keep the reset. Export settings downloads a backup. Import settings loads a settings file for review; click Save changes to apply it.
+
+Each save also copies the previous settings into the hidden .editor-backups folder inside the portfolio folder. In Finder, press Command + Shift + G, paste the path below, and press Return. You can import one of those JSON backups through the editor.
+
+/Users/cathyzhang/Documents/Codex/2026-07-20/hi-2/outputs/portfolio-home/.editor-backups
+
+The editor can recover an unsaved draft after a refresh in the same browser tab. Save important work before closing the tab or restarting the computer; draft recovery is not a substitute for saving.
+
+TROUBLESHOOTING
+
+- Safari cannot connect: start the Python command under OPEN THE EDITOR and leave Terminal open. The address works only on this Mac while the editor server is running.
+
+- Address already in use: the editor may already be running. Try the editor address before starting another copy.
+
+- Download changes appears instead of Save changes: open port 4174 using the address under OPEN THE EDITOR. Port 4173 is the ordinary static preview and cannot save settings directly.
+
+- Images or the opening preview look wrong: save or export your work if possible, refresh the editor, then choose the project and Opening view again.
+
+- The command reports that the file cannot be found: check whether the portfolio folder was moved or renamed. Update the command to match the new location.
+
+FUTURE PHOTOGRAPHY UPDATES
+
+The editor reads photography-data.json for the project list and original photographs. Changes to that shared data appear after a refresh. Use Upload photos to add photographs to an existing project; adding files to a folder alone does not add them. New layout features may also require changes to the editor.
+
+GitHub publishing is separate. Include the saved photography-layouts.json and any changed page, script, or photo files in your website update. If the portfolio moves to another folder or computer, update the startup command in this guide.
+
+
+NEW EDITOR CONTROLS
+
+These controls are available for every project in the first alternate photography editor. Refresh the editor once after an update. If Upload photos is disabled, restart the Python editor server using the command on page 1.
+
+UPLOAD OR REMOVE PHOTOGRAPHS
+
+Choose the project and an Add photos to section, then click Upload photos and select one or more local pictures. JPEG, PNG, WebP and HEIC photographs are supported, up to 32 MB each. Uploads are copied into assets/photography/uploads and optimized as JPEG files; the originals stay untouched. Click Save changes to include them on the portfolio.
+
+To remove a picture, select it and click Remove photo, or use Manage photos. Removed pictures are hidden and can be restored in Manage photos or with Undo. Keep at least one visible photograph in each project. Removing the current background automatically selects another visible photograph.
+
+CHOOSE A LAYOUT STYLE
+
+Use Layout style for any project. Grid preserves original photo proportions in aligned rows. Square grid keeps frames square, including larger frames that span several cells. Free layout allows dragging, resizing, rotation and overlap. Switching styles retains the stored row and free-position settings so you can switch back.
+
+EDIT TITLES AND OTHER TEXT
+
+Open Text and text boxes. Select Project title, Project subtitle, or a section heading under Text to edit. Change the content, then click Apply text or Save changes. Use the font, size, color, bold, italic, alignment, line height and letter spacing controls to format it. A blank size uses the page default. Formatting applies to the project view; title content also updates its index and orbit label.
+
+ADD AND POSITION TEXT BOXES
+
+Click Add text box and replace Your text. Choose Opening view or Gallery under Place text on. Drag the box in the preview to move it and drag its bottom-right corner to change its width. Text left, Text top and Text box width provide precise positioning. Arrow keys move a focused box; Shift plus an arrow moves it farther. Remove box deletes the box and Undo restores it.
+
+TRANSITION LINE COLOR
+
+For each project, find Transition line below the background crop controls. Click the color swatch or enter a six-digit hex color (for example #c36961). The sample shows your chosen color. Click Save changes, then refresh the portfolio. This color is used when leaving that project. Use automatic color restores the background-based accent. Each project keeps its own choice; the line is 6.4 pixels thick and fully opaque. Its thickness and the opening title/photo spacing are shared by the portfolio and editor through alt/photography-opening.css and persist after refresh.
+
+SAVE AND PUBLISH
+
+Click Save changes after editing, then refresh View portfolio to check the result. Uploading alone does not publish a photograph. GitHub publishing remains separate: include alt/photography-layouts.json, uploaded image files, and the updated page scripts. Export settings backs up settings only; copy the uploaded photo folder too when moving to another computer.

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" class="alt-site" data-portfolio-version="alt-1">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <base href="../" />
+  <title>About me — Cathy Zhang</title>
+  <meta name="description" content="A little more about Cathy Zhang. Portraits, contact and a favourite unicorn." />
+  <link rel="stylesheet" href="alt/home-reference.css?v=20261102-5" />
+  <link rel="stylesheet" href="alt/about.css?v=20261207-internships-1" />
+</head>
+<body class="about-page">
+  <header class="home-header">
+    <nav class="home-nav" aria-label="Portfolio sections">
+      <a class="brand" href="alt/alt-home.html#home">Home</a>
+      <div class="nav-links">
+        <a href="alt/alt-home.html#photography">Photography</a>
+        <a href="alt/alt-home.html#videography">Short Films</a>
+        <a href="alt/alt-home.html#graphic-design">Graphic Design</a>
+        <a href="alt/alt-home.html#internships">Research &amp; Internships</a><a class="about-button is-current" href="alt/alt-about.html" aria-current="page">About</a>
+      </div>
+    </nav>
+  </header>
+  <main class="about-main">
+    <h1>about me</h1>
+    <section class="card-scene" aria-label="Cathy's personal card">
+      <svg class="about-orbits" viewBox="0 0 1400 900" fill="none" aria-hidden="true">
+        <g transform="rotate(-17 700 450)" stroke="currentColor" stroke-width=".7">
+          <ellipse cx="700" cy="450" rx="670" ry="325" />
+          <ellipse cx="700" cy="450" rx="615" ry="285" />
+          <ellipse cx="700" cy="450" rx="555" ry="245" />
+          <circle cx="70" cy="340" r="3" fill="currentColor" stroke="none" />
+          <circle cx="1306" cy="588" r="3" fill="currentColor" stroke="none" />
+        </g>
+      </svg>
+      <div class="card-surface" id="personalCard">
+        <div class="portrait-gallery" id="portraitGallery" role="region" aria-roledescription="carousel" aria-label="Photos of Cathy" tabindex="0">
+          <img id="portraitImage" src="assets/about/portrait-cover.png" alt="Cathy's blue-toned portrait, as designed on her personal card" draggable="false" />
+          <div class="portrait-controls">
+            <button type="button" id="previousPortrait" aria-label="Previous photo of Cathy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7" /></svg></button>
+            <span id="portraitCount" aria-hidden="true">01 / 05</span>
+            <button type="button" id="nextPortrait" aria-label="Next photo of Cathy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7" /></svg></button>
+          </div>
+        </div>
+        <img class="card-artwork" src="assets/about/card-foreground.png" alt="Permanent license for managing this website. Surname, given name, birthday, cities and skills: response lines left blank." draggable="false" />
+        <a class="card-link email-link" href="mailto:jz5442@nyu.edu" aria-label="Email Cathy at jz5442@nyu.edu"></a>
+        <a class="card-link instagram-link" href="https://www.instagram.com/cathy.zjx/" target="_blank" rel="noopener noreferrer" aria-label="Cathy's Instagram, cathy.zjx (opens in a new tab)"></a>
+        <button type="button" class="unicorn-stamp stamp-one" aria-label="Read more about Cathy's unicorn" aria-describedby="unicornTooltip" aria-haspopup="dialog"></button>
+        <button type="button" class="unicorn-stamp stamp-two" aria-label="Read more about Cathy's unicorn" aria-describedby="unicornTooltip" aria-haspopup="dialog"></button>
+        <button type="button" class="unicorn-stamp stamp-three" aria-label="Read more about Cathy's unicorn" aria-describedby="unicornTooltip" aria-haspopup="dialog"></button>
+        <span class="stamp-tooltip" id="unicornTooltip" role="tooltip">Read more about Cathy's unicorn</span>
+        <span class="plastic-sheen" aria-hidden="true"></span>
+      </div>
+      <p class="gallery-note">Swipe the portrait to see more.</p>
+      <p class="screen-reader" id="galleryStatus" role="status" aria-live="polite">Photo 1 of 5.</p>
+    </section>
+  </main>
+  <dialog class="unicorn-dialog" id="unicornDialog" aria-labelledby="unicornTitle">
+    <button type="button" class="dialog-close" id="closeUnicorn" aria-label="Close unicorn window">×</button>
+    <p class="eyebrow">A LITTLE MORE ABOUT</p>
+    <h2 id="unicornTitle">Cathy's unicorn</h2>
+    <p class="coming-soon">Coming soon.</p>
+  </dialog>
+  <script type="module" src="alt/about.js?v=20261120-1"></script>
+</body>
+</html>

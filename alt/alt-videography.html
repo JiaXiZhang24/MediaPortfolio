@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en" class="alt-site alt-two">
+<!-- ALT 1 canonical page. Original version: ../videography.html -->
+<html lang="en" class="alt-site" data-portfolio-version="alt-1">
   <head>
     <meta charset="UTF-8" />
     <base href="../" />
@@ -9,32 +10,35 @@
       name="description"
       content="Cathy Zhang — videography portfolio, short films, moving-image works, and selected frames."
     />
-    <title>Archive — Videography — Cathy Zhang Portfolio</title>
+    <title>[ALT 1] Videography — Cathy Zhang Portfolio</title>
     <link rel="stylesheet" href="videography.css?v=20261009-1" />
     <link rel="stylesheet" href="videography-alt.css?v=20261009-2" />
-    <link rel="stylesheet" href="page-transition.css?v=20261009-2" />
-    <link rel="stylesheet" href="alt/alt.css?v=20261009-2" />
-    <link rel="stylesheet" href="alt2/alt2.css?v=20261011-2" />
+    <link rel="stylesheet" href="page-transition.css?v=20261012-1" />
+    <link rel="stylesheet" href="alt/alt.css?v=20261102-white" />
+    <link rel="stylesheet" href="portfolio-ui.css?v=20261012-2" />
+    <link rel="stylesheet" href="alt/navigation.css?v=20261018-12" />
+    <link rel="stylesheet" href="alt/videography-prismatic.css?v=20261103-3" />
   </head>
   <body class="video-page--alternate">
     <main class="video-page">
-      <div class="archive-topline"><span>JXZ / VISUAL ARCHIVE</span><span>FILE 02 <b>·</b> VIDEOGRAPHY</span></div>
       <header class="site-header">
         <nav class="primary-nav" aria-label="Portfolio sections">
-          <a class="nav-home" href="alt2/index.html">Home</a>
+          <a class="nav-home" href="alt/alt-home.html">Home</a>
           <div class="nav-sections">
-            <a href="alt2/photography.html">Photography</a>
-            <a href="alt2/videography.html" class="is-current" aria-current="page">Videography</a>
-            <a href="alt2/graphic-design.html">Graphic Design</a>
+            <a href="alt/alt-photography.html">Photography</a>
+            <a href="alt/alt-videography.html" class="is-current" aria-current="page">Videography</a>
+            <a href="alt/alt-graphic-design.html">Graphic Design</a>
             <span class="nav-pending" title="About page coming soon">About</span>
           </div>
         </nav>
       </header>
-      <p class="alt-page-index">02 / VIDEOGRAPHY <span>—</span> SELECTED WORK</p>
 
-      <section class="carousel" id="carousel" aria-label="Selected videography projects">
-        <canvas class="dither-background is-visible" id="ditherBackground" aria-hidden="true"></canvas>
-        <canvas class="dither-background" id="ditherBackgroundNext" aria-hidden="true"></canvas>
+
+      <section class="carousel" id="carousel" data-card-motion="prismatic" aria-label="Selected videography projects">
+        <div class="dither-layer" aria-hidden="true">
+          <canvas class="dither-background is-visible" id="ditherBackground" aria-hidden="true"></canvas>
+          <canvas class="dither-background" id="ditherBackgroundNext" aria-hidden="true"></canvas>
+        </div>
         <div class="orbit-void" aria-hidden="true"></div>
         <div class="orbit-line" aria-hidden="true"></div>
         <div class="index-panel" aria-hidden="true"></div>
@@ -56,7 +60,6 @@
         </aside>
 
       </section>
-      <footer class="archive-footer"><span>ARCHIVE NO. 02 / CATHY ZHANG</span><span>VIDEOGRAPHY <b>·</b> END OF RECORD</span></footer>
     </main>
 
     <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
@@ -91,7 +94,8 @@
       </div>
     </dialog>
 
-    <script src="videography.js?v=20261009-2"></script>
-    <script src="page-transition.js?v=20261009-2" defer></script>
+    <script src="videography.js?v=20261103-orbit-motion-2"></script>
+    <script type="module" src="alt/videography-prismatic.js?v=20261103-4"></script>
+    <script src="page-transition.js?v=20261012-2" defer></script>
   </body>
 </html>

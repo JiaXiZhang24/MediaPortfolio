@@ -51,7 +51,7 @@ html.page-transition-pending body { visibility: hidden; }
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #bb4434;
+  background: #111111;
   opacity: 0;
 }
 

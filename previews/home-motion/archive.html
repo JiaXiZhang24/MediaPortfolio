@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <base href="../../" />
+  <title>[DEMO 1] Spiral archive — JiaXi Zhang</title>
+  <meta name="description" content="JiaXi Zhang’s media portfolio: photography, short videos, graphic design and AI visuals." />
+  <link rel="stylesheet" href="previews/home-motion/style.css?v=20261102-4" />
+</head>
+<body data-demo="archive">
+  <header class="site-header">
+    <nav class="primary-nav" aria-label="Portfolio sections">
+      <a class="is-current" href="alt/alt-home.html">Home</a>
+      <div><a href="alt/alt-photography.html">Photography</a><a href="alt/alt-videography.html">Videography</a><a href="alt/alt-graphic-design.html">Graphic Design</a><button class="about-trigger">About</button></div>
+    </nav>
+    <div class="loading-rule" role="progressbar" aria-label="Loading selected work" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+  </header>
+  <main class="gallery-stage" id="galleryStage">
+    <div class="canvas-host" id="canvasHost" aria-label="Floating artwork gallery"></div>
+    <section class="identity" aria-labelledby="homeTitle">
+      <h1 id="homeTitle">Welcome to JiaXi Zhang’s media portfolio.</h1>
+      <p class="introduction">I love creative, experimental projects—I make photos, videos, and graphic design using both traditional and AI tools.</p>
+    </section>
+    <p class="load-message" id="loadMessage" role="status">Opening the archive<span id="loadPercent">0%</span></p>
+    <div class="fallback-works" id="fallbackWorks" hidden></div>
+  </main>
+  <dialog id="aboutDialog"><button id="closeAbout" aria-label="Close about">×</button><p class="eyebrow">04 / ABOUT</p><h2>JiaXi Zhang</h2><p>Photography, moving image and graphic design.</p><p class="about-note">About page in progress.</p></dialog>
+  <script type="module" src="previews/home-motion/scene.js?v=20261102-4"></script>
+</body>
+</html>

@@ -21,6 +21,16 @@
     { x: 0.355, y: 0.359 },
     { x: 0.250, y: 0.2578125 },
   ];
+  const usesSvgOrbits = document.documentElement.dataset.portfolioVersion === "alt-1";
+  if (usesSvgOrbits) {
+    diagram.querySelectorAll(".orbit-drawing ellipse").forEach((ellipse, index) => {
+      rings[index] = {
+        x: Number(ellipse.getAttribute("rx")) / 1000,
+        y: Number(ellipse.getAttribute("ry")) / 640,
+      };
+    });
+  }
+  const orbitCoordinateRatio = usesSvgOrbits ? 1000 / 640 : 1;
   const degrees = (angle) => angle * Math.PI / 180;
   const orbitTilt = document.documentElement.classList.contains("alt-site") ? degrees(-14) : 0;
   const slotPatterns = [
@@ -50,6 +60,8 @@
   const number = (index) => String(index + 1).padStart(2, "0");
 
   function createHalftoneField(canvas, patches) {
+    // Alt 1's clean atlas opts out entirely, including its animation loop.
+    if (canvas.dataset.dither === "none") return {resize() {}, start() {}, stop() {}};
     if (canvas.dataset.dither === "contours" && window.createPhotographyContourField) {
       return window.createPhotographyContourField(canvas);
     }
@@ -196,15 +208,26 @@
       const ring = rings[slot.ring];
       const x = Math.cos(slot.angle) * ring.x;
       const y = Math.sin(slot.angle) * ring.y;
-      slot.button.style.left = `${(0.5 + x * Math.cos(orbitTilt) - y * Math.sin(orbitTilt)) * 100}%`;
-      slot.button.style.top = `${(0.5 + x * Math.sin(orbitTilt) + y * Math.cos(orbitTilt)) * 100}%`;
+      // SVG rotates within its 1000 × 640 viewBox before it stretches to the screen.
+      slot.button.style.left = `${(0.5 + x * Math.cos(orbitTilt) - y * Math.sin(orbitTilt) / orbitCoordinateRatio) * 100}%`;
+      slot.button.style.top = `${(0.5 + x * Math.sin(orbitTilt) * orbitCoordinateRatio + y * Math.cos(orbitTilt)) * 100}%`;
     }
   }
 
   function updateOrbitSizes() {
-    const base = Math.max(51, Math.min(98, diagram.clientWidth * 0.093));
+    // Keep orbit-layout scaling separate from the circle's explicit size factor.
+    const orbitLayoutScale = Number(diagram.dataset.orbitLayoutScale) || 1;
+    const base = Math.max(51, Math.min(98, diagram.clientWidth / orbitLayoutScale * 0.093));
     for (const slot of slots) {
       slot.button.style.setProperty("--diameter", `${Math.round(base * slot.size)}px`);
+    }
+    const previewArc = $("#centerPreviewArc");
+    if (previewArc && !atlasView.hidden) {
+      const center = parseFloat(getComputedStyle(centerCover).width) / 2;
+      const labelSize = parseFloat(getComputedStyle($("#centerPreviewLabel")).fontSize);
+      // Bottom text faces inward: include its capital height to keep a 0.8em gap.
+      const radius = center + labelSize * (0.8 + 0.72);
+      previewArc.setAttribute("d", `M ${center - radius} ${center} A ${radius} ${radius} 0 0 0 ${center} ${center + radius}`);
     }
     updateOrbitPositions();
   }
@@ -237,7 +260,9 @@
     const button = document.createElement("button");
     button.type = "button";
     button.className = "orbit-node photo-circle";
-    button.innerHTML = '<span class="circle-image-wrap"><img alt="" decoding="async" /></span>';
+    const imageMarkup = '<span class="circle-image-wrap"><img alt="" decoding="async" /></span>';
+    button.innerHTML = document.querySelector('#atlasView[data-optics="prismatic"]')
+      ? `<span class="planet-optics">${imageMarkup}</span>` : imageMarkup;
     const slot = { ...pattern, projectIndex, button, paused: false };
     setSlotProject(slot, projectIndex);
     button.addEventListener("click", () => selectProject(slot.projectIndex));
@@ -262,11 +287,13 @@
     projects.forEach((project, index) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = project.title;
+      button.textContent = project.year
+        ? project.title.replace(new RegExp(` — ${String(project.year)}$`), "")
+        : project.title;
       button.dataset.projectIndex = String(index);
       button.addEventListener("click", () => {
-        selectProject(index);
         if (detail) showProject(index);
+        else selectProject(index);
       });
       list.append(button);
     });
@@ -284,16 +311,65 @@
     $("#detailCurrent").textContent = number(activeIndex);
   }
 
+  function layoutAtlasTitle() {
+    if (document.documentElement.dataset.portfolioVersion !== "alt-1"
+      || atlasView.hidden || !projects[activeIndex]) return;
+    const title = $("#activeTitle");
+    const text = projects[activeIndex].title.replace(/\s+/g, " ").trim();
+    title.style.removeProperty("font-size");
+    title.setAttribute("aria-label", text);
+    const line = document.createElement("span");
+    line.className = "atlas-title-line";
+    line.textContent = text;
+    title.replaceChildren(line);
+    const available = title.clientWidth - 2;
+    const fullWidth = line.getBoundingClientRect().width;
+    if (available <= 0 || fullWidth <= available) return;
+
+    // Measure actual rendered type, including the title's tight letter spacing.
+    const range = document.createRange();
+    const widthOf = (start, end) => {
+      range.setStart(line.firstChild, start);
+      range.setEnd(line.firstChild, end);
+      return range.getBoundingClientRect().width;
+    };
+    const candidates = [...text.matchAll(/ /g)].map((match) => ({
+      split: match.index,
+      first: widthOf(0, match.index),
+      second: widthOf(match.index + 1, text.length),
+    })).filter((option) => option.second > option.first + 1);
+    const fitting = candidates.filter((option) => option.second <= available);
+    const choices = fitting.length ? fitting : candidates;
+    choices.sort((a, b) => (a.second - a.first) - (b.second - b.first));
+    const chosen = choices[0];
+    const fontSize = parseFloat(getComputedStyle(title).fontSize);
+    if (!chosen) {
+      // Equal-length words stay on one line rather than creating an inverted title.
+      title.style.fontSize = `${fontSize * available / fullWidth}px`;
+      return;
+    }
+    const first = line.cloneNode(false);
+    const second = line.cloneNode(false);
+    first.textContent = text.slice(0, chosen.split);
+    second.textContent = text.slice(chosen.split + 1);
+    title.replaceChildren(first, document.createTextNode(" "), second);
+    if (chosen.second > available) {
+      title.style.fontSize = `${fontSize * available / chosen.second}px`;
+    }
+  }
+
   function updateCaption() {
     const project = projects[activeIndex];
     $("#activeNumber").textContent = number(activeIndex);
     $("#activeTitle").textContent = project.title;
     const subtitle = $("#activeSubtitle");
-    subtitle.textContent = project.sections.length > 1
+    subtitle.textContent = project.subtitle || (project.sections.length > 1
       ? project.sections.map((section) => section.title).join(" · ")
-      : "";
+      : "");
     subtitle.hidden = !subtitle.textContent;
+    centerCover.dataset.projectId = project.id;
     centerCover.setAttribute("aria-label", `Open ${project.title}`);
+    layoutAtlasTitle();
   }
 
   function stopCenterSlideshow() {
@@ -355,6 +431,21 @@
     centerSlides = project.sections.flatMap((section) => section.images);
     centerSlideIndex = 0;
     const firstImage = centerSlides[0] || project.cover;
+    if (centerCover.dataset.previewSwitch === "instant") {
+      // The cover is already loaded by the orbit thumbnail. Cut to it on selection;
+      // only the subsequent slideshow within this project keeps its dissolve.
+      const preview = project.cover || firstImage;
+      visibleCenterImage = 0;
+      centerImages.forEach((image, index) => {
+        image.src = preview;
+        image.classList.toggle("is-visible", index === visibleCenterImage);
+      });
+      centerSlideIndex = centerSlides.indexOf(preview);
+      // Commit opacity while is-resetting disables transitions, before its RAF clears it.
+      void centerCover.offsetWidth;
+      scheduleCenterSlide();
+      return;
+    }
     if (!centerImages[visibleCenterImage].getAttribute("src")) {
       centerImages[visibleCenterImage].src = firstImage;
       centerImages[visibleCenterImage].classList.add("is-visible");
@@ -362,6 +453,20 @@
     } else {
       dissolveCenterImage(firstImage);
     }
+  }
+
+  // Home-card navigation selects the orbit preview, including during initial data loading.
+  let pendingHomePreview = null;
+  let homePreviewReady = false;
+  function selectHomePreview(id) {
+    const index = projects.findIndex(project => project.id === id);
+    if (index >= 0) selectProject(index);
+  }
+  if (document.documentElement.dataset.homeSection === 'photography') {
+    document.addEventListener('photography:preview-project', event => {
+      pendingHomePreview = event.detail?.project;
+      if (homePreviewReady) selectHomePreview(pendingHomePreview);
+    });
   }
 
   function selectProject(index) {
@@ -432,7 +537,7 @@
     });
   }
 
-  function showProject(index = activeIndex) {
+  function revealProject(index = activeIndex) {
     if (index !== activeIndex) selectProject(index);
     renderProject(projects[activeIndex]);
     stopOrbit();
@@ -446,7 +551,7 @@
     $("#backToAtlas").focus({ preventScroll: true });
   }
 
-  function showAtlas() {
+  function revealAtlas() {
     detailHalftone.stop();
     projectView.hidden = true;
     atlasView.hidden = false;
@@ -454,9 +559,28 @@
     document.body.classList.remove("project-open");
     window.scrollTo(0, 0);
     updateOrbitSizes();
+    layoutAtlasTitle();
     startOrbit();
     scheduleCenterSlide();
     centerCover.focus({ preventScroll: true });
+  }
+
+  // Only the first alternate page loads the layered exhibition controller.
+  const exhibition = window.createPhotographyExhibition?.({
+    getProject: (index) => projects[index],
+    revealProject,
+    revealAtlas,
+    reduceMotion,
+  });
+
+  function showProject(index = activeIndex) {
+    if (exhibition) exhibition.open(index);
+    else revealProject(index);
+  }
+
+  function showAtlas() {
+    if (exhibition) exhibition.close();
+    else revealAtlas();
   }
 
   function displayImage() {
@@ -467,11 +591,16 @@
   }
 
   function openImage(project, sectionIndex, imageIndex) {
-    viewerImages = project.sections.flatMap((section) => section.images.map((src, index) => ({
+    const selectedSource = project.sections[sectionIndex].images[imageIndex];
+    const customOrder = exhibition && projectView.classList.contains("has-custom-layout");
+    viewerImages = customOrder ? [...projectView.querySelectorAll(".photo-item img")].map((image) => ({
+      src: image.getAttribute("src"), alt: image.alt,
+    })) : project.sections.flatMap((section) => section.images.map((src, index) => ({
       src,
       alt: `Photograph ${index + 1} from ${section.title || project.title}`,
     })));
-    viewerIndex = project.sections.slice(0, sectionIndex).reduce((sum, section) => sum + section.images.length, 0) + imageIndex;
+    viewerIndex = customOrder ? viewerImages.findIndex((image) => image.src === selectedSource)
+      : project.sections.slice(0, sectionIndex).reduce((sum, section) => sum + section.images.length, 0) + imageIndex;
     displayImage();
     imageDialog.showModal();
   }
@@ -484,10 +613,15 @@
 
   async function initialize() {
     try {
-      const response = await fetch("photography-data.json?v=20261003-1");
+      const response = await fetch("photography-data.json?v=20261108-years-2", { cache: "no-store" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       projects = await response.json();
+      if (window.PhotographyLayouts) {
+        const settings = await window.PhotographyLayouts.loadSettings();
+        projects = projects.map((project) => window.PhotographyLayouts.publicProject(project, settings.projects?.[project.id]));
+      }
       if (projects.length !== 8) throw new Error("The photography index needs eight projects.");
+      activeIndex = Math.max(0, projects.findIndex(project => project.id === "botanic-gardens"));
       const otherProjects = projects.map((_, index) => index).filter((index) => index !== activeIndex);
       slots = otherProjects.map((index, slotIndex) => makeOrbitNode(index, slotPatterns[slotIndex]));
       makeIndex(atlasProjectList);
@@ -500,6 +634,11 @@
       updateOrbitSizes();
       loadStatus.hidden = true;
       startOrbit();
+      homePreviewReady = true;
+      if (pendingHomePreview) selectHomePreview(pendingHomePreview);
+      const requestedProject = new URLSearchParams(window.location.search).get("project");
+      const requestedIndex = projects.findIndex((project) => project.id === requestedProject);
+      if (exhibition && requestedIndex >= 0) showProject(requestedIndex);
     } catch (error) {
       console.error("Photography portfolio could not load:", error);
       loadStatus.textContent = "Photography could not load. Please refresh the page.";
@@ -522,6 +661,7 @@
   });
   window.addEventListener("resize", () => {
     updateOrbitSizes();
+    layoutAtlasTitle();
     atlasHalftone.resize();
     detailHalftone.resize();
   }, { passive: true });
@@ -550,5 +690,6 @@
     }
   });
   atlasHalftone.start();
+  document.fonts?.ready.then(layoutAtlasTitle);
   initialize();
 })();

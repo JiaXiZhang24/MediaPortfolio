@@ -1,0 +1,114 @@
+/* Loaded only inside the continuous home's isolated section documents. */
+html,body {height:100%;min-height:0!important;overflow:clip!important;background:#fff!important;}
+.graphic-page {overflow:clip!important;}
+.site-header {display:none!important;}
+/* About shares the outer header and scroll, like the other home sections. */
+html[data-home-section="about"] .home-header {display:none;}
+html[data-home-section="about"] .about-main {
+  height:100svh;min-height:0;padding-top:42px;
+}
+html[data-home-section="about"] .card-scene {min-height:0;padding:40px 0 28px;}
+html[data-home-section="about"] .card-surface {
+  width:min(66.3vw,952px,calc((100svh - 280px) * 1.64872));
+}
+.photography-page,.video-page,.graphic-page {height:100svh!important;min-height:0!important;}
+#atlasView {height:100svh!important;min-height:0!important;}
+.carousel {min-height:0!important;}
+.dither-layer {display:none!important;}
+.carousel,.zine-experience,.book-stage {touch-action:pan-y!important;}
+
+/* Editorial section names belong to the continuous page only. */
+.embedded-section-title {
+  position:absolute;z-index:8;top:48px;margin:0;
+  color:var(--ink);font:400 clamp(40px,4vw,62px)/1 'Times New Roman',Times,serif;
+  letter-spacing:-.065em;pointer-events:none;
+}
+html[data-home-section="photography"] #atlasView .project-caption .embedded-section-title {
+  position:relative;top:-5px;margin:10px 0 11px;
+  font:400 clamp(43px,4.7vw,78px)/.92 'Times New Roman',Times,serif;
+  letter-spacing:-.062em;
+}
+html[data-home-section="graphic-design"] .embedded-section-title {
+  position:static;line-height:.92;margin:0 0 28px;white-space:nowrap;
+  font-size:clamp(43px,4.7vw,78px);letter-spacing:-.062em;
+}
+html[data-home-section="photography"] #atlasView #activeTitle {
+  position:relative;top:3px;margin:0;color:var(--ink);
+  font:400 10px/1.4 Arial,Helvetica,sans-serif;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+/* Reserve its previous line box so removing the subtitle does not shift the title. */
+html[data-home-section="photography"] #atlasView #activeSubtitle {visibility:hidden;}
+html[data-home-section="photography"] #atlasView #activeTitle::before {
+  content:"";display:inline-block;width:4px;height:4px;margin:0 9px 2px 0;
+  border-radius:50%;background:var(--accent);
+}
+html[data-home-section="photography"] #atlasView #activeTitle .atlas-title-line {display:inline;width:auto;}
+html[data-home-section="photography"] #atlasView .center-preview-label {
+  font:400 clamp(9px,.72vw,11px)/1.5 Arial,Helvetica,sans-serif;
+  letter-spacing:.15em;
+}
+html[data-home-section="photography"][data-portfolio-version="alt-1"] #atlasView .orbit-diagram {
+  top:calc(50% - 6px);
+  width:min(68.7225vw,981.75px);height:min(72.2925svh,651.525px);
+}
+html[data-home-section="videography"] .embedded-section-title {
+  right:4vw;top:calc(50% - 2px);transform:translateY(-50%);z-index:22;
+  font-size:clamp(43px,4.7vw,78px);line-height:.92;letter-spacing:-.062em;
+}
+html[data-home-section="photography"][data-portfolio-version="alt-1"] #atlasView .center-cover {
+  width:clamp(248.52555px,20.7104625vw,321.01216875px);
+}
+html[data-home-section="photography"][data-portfolio-version="alt-1"] #atlasView .orbit-node {
+  width:calc(var(--diameter,84px) * .9945);
+  height:calc(var(--diameter,84px) * .9945);
+}
+html[data-home-section="graphic-design"] .zine-heading {
+  top:50%;width:min(28vw,420px);transform:translateY(-50%);
+}
+html[data-home-section="graphic-design"] .zine-heading h1 {
+  font-size:clamp(27.2px,3.2vw,51.2px);margin:6px 0;
+}
+html[data-home-section="graphic-design"] .zine-heading__year,
+html[data-home-section="graphic-design"] .zine-heading__eyebrow {margin:0;}
+html[data-home-section="graphic-design"] .book-stage {
+  position:absolute;left:61%;top:50%;
+  width:min(96vw,1536px);height:clamp(600px,108svh,1208px);
+  transform:translate(-50%,-50%);
+}
+/* Match the home byline's alternating tilt and soft blur. */
+.section-motion-word {display:inline-flex;vertical-align:baseline;}
+.section-motion-word i {
+  display:inline-block;font:inherit;
+  transition:transform .55s cubic-bezier(.2,.7,.3,1),filter .5s,opacity .4s;
+}
+.section-motion-word.is-shifting i:nth-child(odd) {transform:translateY(-.08em) rotate(-7deg);filter:blur(1.1px);opacity:.85;}
+.section-motion-word.is-shifting i:nth-child(even) {transform:translateY(.09em) rotate(7deg);filter:blur(.65px);}
+@media(max-width:760px) {
+  html[data-home-section="about"] .about-main {padding-top:36px;}
+  html[data-home-section="about"] .card-surface {width:min(86vw,calc((100svh - 250px) * 1.64872));}
+  .embedded-section-title {top:30px;font-size:clamp(33px,7vw,45px);}
+  [data-home-section="photography"] #atlasView .atlas-index {top:36px;}
+  [data-home-section="graphic-design"] .embedded-section-title {left:5vw;}
+  html[data-home-section="photography"] #atlasView .project-caption .embedded-section-title {
+    font-size:clamp(34px,7vw,55px);
+  }
+  html[data-home-section="photography"] #atlasView #activeTitle {font-size:10px;}
+  html[data-home-section="photography"] #atlasView .center-preview-label {font-size:8px;}
+  html[data-home-section="photography"][data-portfolio-version="alt-1"] #atlasView .orbit-diagram {
+    top:calc(54% - 6px);
+    width:89.25vw;height:min(65.1525svh,526.575px);
+  }
+  html[data-home-section="videography"] .embedded-section-title {
+    top:30px;right:5vw;transform:none;font-size:clamp(34px,7vw,55px);
+  }
+  html[data-home-section="photography"][data-portfolio-version="alt-1"] #atlasView .center-cover {
+    width:clamp(176.03893125px,44.527494375vw,248.52555px);
+  }
+  html[data-home-section="graphic-design"] .zine-heading {top:7%;width:90vw;transform:none;}
+  html[data-home-section="graphic-design"] .embedded-section-title {font-size:clamp(34px,7vw,55px);margin-bottom:24px;}
+  html[data-home-section="graphic-design"] .zine-heading h1 {font-size:clamp(22.4px,4.8vw,33.6px);}
+  html[data-home-section="graphic-design"] .book-stage {
+    left:52%;top:60%;width:112vw;height:min(86svh,850px);min-height:0;transform:translate(-50%,-50%);
+  }
+}

@@ -1,0 +1,37 @@
+/* Saved opening-layout defaults shared by the ALT 1 page and its editor.
+   Change these values here; both views use this file after every refresh. */
+:root.alt-site {
+  --photo-opening-gap-scale: .72;
+  --photo-opening-peek-scale: .64;
+  --photo-transition-line-thickness: 6.4px;
+}
+
+.alt-site .exhibition-open .project-view {
+  --photo-opening-height: calc(100svh - var(--exhibition-header-height, 80px));
+  --photo-title-gap: clamp(21.168px, 3.528svh, 35.28px);
+  --photo-gallery-gap: clamp(15.876px, 2.205vh, 26.46px);
+  --photo-opening-reserve: calc(clamp(44px, 6.4svh, 72px) + clamp(5.796px, .805vh, 9.66px) + var(--opening-section-lead) * .6);
+}
+.alt-site .editor-scene {
+  --photo-opening-height: var(--preview-height);
+  --photo-title-gap: 22.05px;
+  --photo-gallery-gap: 13.23px;
+  --photo-opening-reserve: calc(clamp(44px, calc(var(--preview-height) * .064), 72px) + 4.83px + var(--opening-section-lead) * .6);
+}
+
+/* Reducing the gap and visible photograph independently keeps the title low. */
+.alt-site .exhibition-open .project-view__heading,
+.alt-site .editor-scene.opening-mode .editor-opening {
+  min-height: calc(var(--photo-opening-height)
+    - var(--photo-opening-reserve) * var(--photo-opening-peek-scale)
+    - var(--photo-gallery-gap) * (var(--photo-opening-gap-scale) - var(--photo-opening-peek-scale))
+    - var(--opening-section-lead) * (1 - var(--photo-opening-peek-scale)));
+  padding-bottom: calc(var(--photo-title-gap) * var(--photo-opening-gap-scale));
+}
+.alt-site .exhibition-open .project-view .project-sections,
+.alt-site .editor-scene .project-sections {
+  padding-top: calc(var(--photo-gallery-gap) * var(--photo-opening-gap-scale));
+}
+@media (max-width: 760px) {
+  .alt-site .exhibition-open .project-view { --photo-title-gap: 21.168px; }
+}

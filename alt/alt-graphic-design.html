@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- ALT 1 canonical page. Original version: ../graphic-design.html -->
+<html lang="en" class="alt-site" data-portfolio-version="alt-1">
+  <head>
+    <meta charset="UTF-8">
+    <base href="../">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.classList.add("page-transition-pending", "fragment-dither-pending"); setTimeout(() => document.documentElement.classList.remove("page-transition-pending", "fragment-dither-pending"), 10000);</script>
+    <meta name="description" content="Cathy Zhang — graphic design portfolio and interactive Pablo Picasso zine.">
+    <title>[ALT 1] Graphic Design — Cathy Zhang Portfolio</title>
+    <link rel="stylesheet" href="graphic-design.css?v=20261009-1">
+    <link rel="stylesheet" href="page-transition.css?v=20261012-1">
+    <link rel="stylesheet" href="alt/alt.css?v=20261102-white">
+    <link rel="stylesheet" href="alt/fragment-dither.css?v=20261011-1">
+    <link rel="stylesheet" href="portfolio-ui.css?v=20261012-2">
+    <link rel="stylesheet" href="alt/navigation.css?v=20261018-12">
+    <link rel="stylesheet" href="alt/graphic-design.css?v=20261018-10">
+    <link rel="stylesheet" href="alt/graphic-projects.css?v=20261211-color-type-2">
+  </head>
+  <body>
+    <main class="graphic-page">
+      <header class="site-header">
+        <nav class="primary-nav" aria-label="Portfolio sections">
+          <a class="nav-home" href="alt/alt-home.html">Home</a>
+          <div class="nav-sections">
+            <a href="alt/alt-photography.html">Photography</a>
+            <a href="alt/alt-videography.html">Videography</a>
+            <a href="alt/alt-graphic-design.html" class="is-current" aria-current="page">Graphic Design</a>
+            <a href="alt/alt-home.html#internships">Research &amp; Internships</a><a href="alt/alt-home.html#about">About</a>
+          </div>
+        </nav>
+      </header>
+
+
+      <section class="zine-experience" aria-labelledby="zine-title" data-graphic-project="zine">
+        <div class="zine-heading">
+          <p class="zine-heading__eyebrow">Zine</p>
+          <h1 id="zine-title">5 Eras of Pablo Picasso<span class="alt-red-period">.</span></h1>
+          <p class="zine-heading__year">2020</p>
+        </div>
+
+        <img class="fragment fragment--top-left" src="assets/graphic-design/fragment-top-left.png" width="371" height="361" alt="" aria-hidden="true">
+        <img class="fragment fragment--mid-left" src="assets/graphic-design/fragment-mid-left.png" width="265" height="271" alt="" aria-hidden="true">
+        <img class="fragment fragment--bottom-left" src="assets/graphic-design/fragment-bottom-left.png" width="286" height="205" alt="" aria-hidden="true">
+        <img class="fragment fragment--top-right" src="assets/graphic-design/fragment-top-right.png" width="303" height="421" alt="" aria-hidden="true">
+        <img class="fragment fragment--bottom-right" src="assets/graphic-design/fragment-bottom-right.png" width="280" height="207" alt="" aria-hidden="true">
+        <img class="fragment fragment--upper-middle" src="assets/graphic-design/fragment-bottom-left.png" width="286" height="205" alt="" aria-hidden="true">
+        <img class="fragment fragment--middle-right" src="assets/graphic-design/fragment-mid-left.png" width="265" height="271" alt="" aria-hidden="true">
+        <img class="fragment fragment--lower-middle" src="assets/graphic-design/fragment-bottom-right.png" width="280" height="207" alt="" aria-hidden="true">
+
+        <div class="book-stage" id="bookStage" data-book-animation="published">
+          <img class="book-fallback" src="assets/zine/cover.jpg" alt="Pablo Picasso zine cover">
+          <canvas id="bookCanvas" aria-label="Interactive Pablo Picasso zine"></canvas>
+          <button class="page-hit page-hit--left" id="previousPage" type="button">
+            <span class="sr-only">Turn to the previous spread</span>
+          </button>
+          <button class="page-hit page-hit--right" id="nextPage" type="button">
+            <span class="sr-only">Turn to the next spread</span>
+          </button>
+          <p class="page-status sr-only" id="pageStatus" aria-live="polite">Cover</p>
+        </div>
+
+        <div class="poster-collections" id="posterDesigns" hidden>
+          <section class="poster-collection" aria-labelledby="event-posters-heading">
+            <div class="poster-collection-heading">
+              <h2 id="event-posters-heading">Poster</h2>
+
+            <div class="design-row-controls"><button aria-controls="design-row-posters" aria-pressed="false" aria-label="Pause automatic carousel" data-auto-toggle="" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg></button><button type="button" data-row-prev="" aria-controls="design-row-posters" aria-label="Previous Poster design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button><button type="button" data-row-next="" aria-controls="design-row-posters" aria-label="Next Poster design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button></div></div>
+            <div data-initial-design="odd" aria-roledescription="carousel" role="region" tabindex="0" data-design-row="" id="design-row-posters" class="poster-grid poster-grid--general" aria-label="Poster focus carousel"><button data-design-id="yearbook-recruitment" style="--design-ratio:1018/1545" aria-label="Enlarge Yearbook club recruitment" data-poster-open="" class="poster-thumbnail" type="button"><img height="1545" width="1018" alt="Yearbook club recruitment" src="assets/posters/yearbook-recruitment.webp"></button><button data-design-id="odd" style="--design-ratio:2200/2200" aria-label="Enlarge ODD — fan poster" data-poster-open="" class="poster-thumbnail" type="button"><img height="2200" width="2200" alt="ODD — fan poster" src="assets/posters/odd.webp"></button><button data-design-id="night" style="--design-ratio:1551/2200" aria-label="Enlarge Night Shows & Sounds" data-poster-open="" class="poster-thumbnail" type="button"><img height="2200" width="1551" alt="Night Shows & Sounds" src="assets/posters/night.webp"></button><button data-design-id="mit-college-fair" style="--design-ratio:747/1052" aria-label="Enlarge MIT virtual college fair" data-poster-open="" class="poster-thumbnail" type="button"><img height="1052" width="747" alt="MIT virtual college fair" src="assets/posters/mit-college-fair.webp"></button><button data-design-id="yearbook-staff" style="--design-ratio:1622/2200" aria-label="Enlarge Yearbook staff" data-poster-open="" class="poster-thumbnail" type="button"><img height="2200" width="1622" alt="Yearbook staff" src="assets/posters/yearbook-staff.webp"></button><div aria-label="Class of 2022 butterfly designs" role="group" class="poster-pair"><button data-design-id="best-wishes" style="--design-ratio:2200/1059" aria-label="Enlarge Best Wishes — Class of 2022" data-poster-open="" class="poster-thumbnail" type="button"><img height="1059" width="2200" alt="Best Wishes — Class of 2022" src="assets/posters/best-wishes.webp"></button><button data-design-id="class-of-2022" style="--design-ratio:2200/1059" aria-label="Enlarge Class of 2022" data-poster-open="" class="poster-thumbnail" type="button"><img height="1059" width="2200" alt="Class of 2022" src="assets/posters/class-of-2022.webp"></button></div></div>
+          </section>
+          <section class="poster-collection" aria-labelledby="kpop-posters-heading">
+            <div class="poster-collection-heading">
+              <h2 id="kpop-posters-heading">Kpop Fan Design</h2>
+              <div class="design-row-controls"><button aria-controls="design-row-kpop" aria-pressed="false" aria-label="Pause automatic carousel" data-auto-toggle="" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg></button><button type="button" data-row-prev="" aria-controls="design-row-kpop" aria-label="Previous Kpop Fan Design design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button><button type="button" data-row-next="" aria-controls="design-row-kpop" aria-label="Next Kpop Fan Design design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button></div>
+            </div>
+            <div data-initial-design="hyein-stars" aria-roledescription="carousel" role="region" tabindex="0" data-design-row="" id="design-row-kpop" class="poster-grid poster-grid--kpop" aria-label="Kpop Fan Design focus carousel"><button style="--design-ratio:1595/2200" aria-label="Enlarge NCT DREAM — Reload, mint" data-poster-open="" data-design-id="nct-dream-reload-mint" class="poster-thumbnail" type="button"><img height="2200" width="1595" loading="lazy" decoding="async" alt="NCT DREAM — Reload, mint" src="assets/kpop/nct-dream-reload-mint.webp"></button><button style="--design-ratio:1595/2200" aria-label="Enlarge NCT DREAM — Reload, lilac" data-poster-open="" data-design-id="nct-dream-reload-lilac" class="poster-thumbnail" type="button"><img height="2200" width="1595" loading="lazy" decoding="async" alt="NCT DREAM — Reload, lilac" src="assets/kpop/nct-dream-reload-lilac.webp"></button><button style="--design-ratio:1595/2200" aria-label="Enlarge NCT DREAM — Reload, blue" data-poster-open="" data-design-id="nct-dream-reload-blue" class="poster-thumbnail" type="button"><img height="2200" width="1595" loading="lazy" decoding="async" alt="NCT DREAM — Reload, blue" src="assets/kpop/nct-dream-reload-blue.webp"></button><button style="--design-ratio:1414/2200" aria-label="Enlarge Hyein — stars" data-poster-open="" data-design-id="hyein-stars" class="poster-thumbnail" type="button"><img height="2200" width="1414" loading="lazy" decoding="async" alt="Hyein — stars" src="assets/kpop/hyein-stars.webp"></button><button style="--design-ratio:1466/2188" aria-label="Enlarge Hyein — Snow Fairy" data-poster-open="" data-design-id="hyein-snow-fairy" class="poster-thumbnail" type="button"><img height="2188" width="1466" loading="lazy" decoding="async" alt="Hyein — Snow Fairy" src="assets/kpop/hyein-snow-fairy.webp"></button><button style="--design-ratio:1441/2200" aria-label="Enlarge Danielle — Angel Dani" data-poster-open="" data-design-id="angel-dani" class="poster-thumbnail" type="button"><img height="2200" width="1441" loading="lazy" decoding="async" alt="Danielle — Angel Dani" src="assets/kpop/angel-dani.webp"></button><button style="--design-ratio:1589/2200" aria-label="Enlarge SEVENTEEN — Fallin’ Flower" data-poster-open="" data-design-id="seventeen-fallin-flower" class="poster-thumbnail" type="button"><img height="2200" width="1589" loading="lazy" decoding="async" alt="SEVENTEEN — Fallin’ Flower" src="assets/kpop/seventeen-fallin-flower.webp?v=20261211-color-2"></button><button style="--design-ratio:1441/2200" aria-label="Enlarge Haerin — green" data-poster-open="" data-design-id="haerin-green" class="poster-thumbnail" type="button"><img height="2200" width="1441" loading="lazy" decoding="async" alt="Haerin — green" src="assets/kpop/haerin-green.webp"></button><button style="--design-ratio:1441/2200" aria-label="Enlarge Haerin — pink" data-poster-open="" data-design-id="haerin-pink" class="poster-thumbnail" type="button"><img height="2200" width="1441" loading="lazy" decoding="async" alt="Haerin — pink" src="assets/kpop/haerin-pink.webp"></button><button style="--design-ratio:747/2200" aria-label="Enlarge NCT DREAM — Reload, first win" data-poster-open="" data-design-id="nct-dream-reload-first-win" class="poster-thumbnail" type="button"><img height="2200" width="747" loading="lazy" decoding="async" alt="NCT DREAM — Reload, first win" src="assets/kpop/nct-dream-reload-first-win.webp"></button><button style="--design-ratio:2000/2000" aria-label="Enlarge Jaemren — pink and yellow" data-poster-open="" data-design-id="jaemren-pink-yellow" class="poster-thumbnail" type="button"><img height="2000" width="2000" loading="lazy" decoding="async" alt="Jaemren — pink and yellow" src="assets/kpop/jaemren-pink-yellow.svg"></button><button style="--design-ratio:2000/2000" aria-label="Enlarge Jaemren — pink and blue" data-poster-open="" data-design-id="jaemren-pink-blue" class="poster-thumbnail" type="button"><img height="2000" width="2000" loading="lazy" decoding="async" alt="Jaemren — pink and blue" src="assets/kpop/jaemren-pink-blue.svg"></button></div>
+            <p class="poster-fan-caption">Non-commercial, unofficial designs for K-pop fan events in China; not sold. No artist or agency affiliation or endorsement is implied. Third-party imagery and likeness rights remain with their respective holders.</p>
+          </section>
+        </div>
+        <button class="graphic-project-toggle" type="button" data-graphic-project-toggle="" aria-label="Show other designs" aria-controls="posterDesigns" hidden><span data-graphic-project-label="" class="graphic-project-label">Posters</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" /></svg>
+        </button>
+
+      </section>
+    </main>
+
+    <dialog id="posterViewer" class="poster-viewer" aria-label="Poster gallery"><button type="button" class="poster-viewer-close" data-poster-close="">Close</button><img data-poster-image="" alt=""><button type="button" class="poster-viewer-arrow" data-poster-prev="" aria-label="Previous poster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button><button type="button" class="poster-viewer-arrow" data-poster-next="" aria-label="Next poster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button></dialog>
+    <script src="fragment-geometry.js?v=20261012-2"></script>
+    <script src="vendor/three.classic.js?v=20261012-1"></script>
+    <script src="graphic-design.js?v=20261208-projects-1"></script>
+
+    <script src="alt/graphic-projects.js?v=20261211-color-type-2"></script>
+    <script src="alt/fragment-dither.js?v=20261011-1" defer></script>
+    <script src="page-transition.js?v=20261012-2" defer></script>
+  </body>
+</html>

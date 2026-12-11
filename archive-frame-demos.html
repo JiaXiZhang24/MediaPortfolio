@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Archive Frame Studies — Cathy Zhang Portfolio</title>
+    <link rel="stylesheet" href="archive-frame-demos.css" />
+  </head>
+  <body>
+    <main class="study">
+      <header class="study-heading">
+        <div>
+          <p class="micro">CATHY ZHANG / PORTFOLIO STUDIES <span>—</span> 02</p>
+          <h1>The page as an archive<span>.</span></h1>
+          <p class="study-intro">Four ways to frame the alternate portfolio. Select a treatment, then use the boxed navigation inside the preview.</p>
+        </div>
+        <p class="study-status">INTERACTIVE DESIGN STUDY<br />ALTERNATE SITE UNCHANGED</p>
+      </header>
+
+      <section class="treatments" aria-label="Choose a frame treatment">
+        <button class="treatment is-selected" type="button" data-theme="white" aria-pressed="true">
+          <span class="treatment-id">01 / WHITE FIELD</span>
+          <span class="treatment-title">Paper on paper</span>
+          <span class="treatment-description">One quiet white field; the thin border does the framing.</span>
+          <span class="treatment-swatch treatment-swatch--white" aria-hidden="true"><i></i></span>
+        </button>
+        <button class="treatment" type="button" data-theme="beige" aria-pressed="false">
+          <span class="treatment-id">02 / ARCHIVE MAT</span>
+          <span class="treatment-title">White on beige</span>
+          <span class="treatment-description">A white page set inside a warm archival surround.</span>
+          <span class="treatment-swatch treatment-swatch--beige" aria-hidden="true"><i></i></span>
+        </button>
+        <button class="treatment" type="button" data-theme="folio" aria-pressed="false">
+          <span class="treatment-id">03 / CATALOG FOLIO</span>
+          <span class="treatment-title">Stacked sheets</span>
+          <span class="treatment-description">A subtle second edge and a numbered filing tab.</span>
+          <span class="treatment-swatch treatment-swatch--folio" aria-hidden="true"><i></i></span>
+        </button>
+        <button class="treatment" type="button" data-theme="detached" aria-pressed="false">
+          <span class="treatment-id">04 / DETACHED TABS</span>
+          <span class="treatment-title">Tabs above the page</span>
+          <span class="treatment-description">Home stands apart; the other tabs sit above a boxed page.</span>
+          <span class="treatment-swatch treatment-swatch--detached" aria-hidden="true"><i></i></span>
+        </button>
+      </section>
+
+      <section class="preview-section" aria-label="Interactive framed portfolio preview">
+        <div class="preview-heading"><p>LIVE STUDY <span>—</span> <strong id="themeLabel">PAPER ON PAPER</strong></p><p>USE THE BOXED NAVIGATION BELOW</p></div>
+        <div class="archive-viewport theme-white" id="archiveViewport">
+          <div class="archive-corner archive-corner--top" aria-hidden="true"></div>
+          <div class="archive-corner archive-corner--bottom" aria-hidden="true"></div>
+          <div class="archive-sheet">
+            <div class="sheet-meta"><span>JXZ / MEDIA PORTFOLIO</span><span>SELECTED WORK <b>·</b> 2026</span></div>
+            <nav class="boxed-nav" aria-label="Preview portfolio pages">
+              <button type="button" data-page="home">Home <small>00</small></button>
+              <button class="is-active" type="button" data-page="photography" aria-current="page">Photography <small>01</small></button>
+              <button type="button" data-page="videography">Videography <small>02</small></button>
+              <button type="button" data-page="graphic">Graphic Design <small>03</small></button>
+              <span class="boxed-nav__pending">About <small>04</small></span>
+            </nav>
+            <div class="sheet-content" id="sheetContent" aria-live="polite"></div>
+            <div class="sheet-foot"><span id="sheetFootLeft">PLATE 01 / PHOTOGRAPHY</span><span>© CATHY ZHANG <b>·</b> INDEX OF WORK</span></div>
+          </div>
+          <div class="file-tab" aria-hidden="true">FILE / <span id="fileNumber">01</span></div>
+        </div>
+        <div class="preview-notes"><p><span>01</span> Thin rules define the page or content area</p><p><span>02</span> Boxed navigation behaves like catalog tabs</p><p><span>03</span> Portfolio content is a simplified visual preview</p></div>
+      </section>
+    </main>
+    <script src="archive-frame-demos.js"></script>
+  </body>
+</html>

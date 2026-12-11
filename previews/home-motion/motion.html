@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <base href="../../" />
+  <title>[DEMO 2] Open field — Cathy Zhang</title>
+  <meta name="description" content="A local homepage motion study for Cathy Zhang's portfolio." />
+  <link rel="stylesheet" href="previews/home-motion/style.css?v=20261102-4" />
+</head>
+<body data-demo="motion">
+  <header class="site-header">
+    <nav class="primary-nav" aria-label="Portfolio sections">
+      <a class="is-current" href="alt/alt-home.html">Home</a>
+      <div><a href="alt/alt-photography.html">Photography</a><a href="alt/alt-videography.html">Videography</a><a href="alt/alt-graphic-design.html">Graphic Design</a><button class="about-trigger">About</button></div>
+    </nav>
+    <div class="loading-rule" role="progressbar" aria-label="Loading selected work" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+  </header>
+  <main class="gallery-stage" id="galleryStage">
+    <div class="canvas-host" id="canvasHost" aria-label="Floating artwork gallery"></div>
+    <svg class="archive-lines" viewBox="0 0 1400 850" preserveAspectRatio="none" aria-hidden="true">
+      <g transform="rotate(-16 830 414)"><ellipse cx="830" cy="414" rx="397" ry="249" stroke-dasharray="720 150 125 210"/><ellipse cx="830" cy="414" rx="305" ry="191" stroke-dasharray="210 650"/><path d="M 425 414 H 444 M 830 151 V 168 M 1217 414 H 1237 M 830 660 V 680"/></g>
+      <text x="1065" y="687">a</text><text x="548" y="210">b</text>
+    </svg>
+    <section class="identity" aria-labelledby="homeTitle">
+      <p class="eyebrow" id="heroEyebrow">IMAGE / MOTION / FORM</p>
+      <h1 id="homeTitle">Cathy<br />Zhang<span>.</span></h1>
+      <p class="introduction">Photography, moving image<br />and graphic design.</p>
+    </section>
+    <aside class="work-index" aria-label="Selected work index">
+      <p class="eyebrow">INDEX / SELECTED WORK</p>
+      <a href="alt/alt-photography.html" data-category="photography"><span>01</span> Photography <i>↗</i></a>
+      <a href="alt/alt-videography.html" data-category="videography"><span>02</span> Videography <i>↗</i></a>
+      <a href="alt/alt-graphic-design.html" data-category="graphic"><span>03</span> Graphic Design <i>↗</i></a>
+      <button class="about-trigger"><span>04</span> About <i>↗</i></button>
+    </aside>
+    <p class="archive-note"><span>SELECTED WORK</span><span>2020 — 2026</span></p>
+    <div class="art-caption" id="artCaption" aria-live="polite"><span id="captionMedium"></span><strong id="captionTitle"></strong><span aria-hidden="true">↗</span></div>
+    <p class="explore-hint">HOVER TO DISCOVER · CLICK TO OPEN</p>
+    <p class="load-message" id="loadMessage" role="status">Opening the archive<span id="loadPercent">0%</span></p>
+    <div class="fallback-works" id="fallbackWorks" hidden></div>
+  </main>
+  <footer class="demo-rail" aria-label="Compare homepage demos">
+    <div class="demo-switch"><span class="rail-label">HOME STUDIES</span><a href="previews/home-motion/archive.html"><span>01</span> Floating archive</a><a href="previews/home-motion/motion.html" aria-current="page"><span>02</span> Open field</a></div>
+    <div class="demo-actions"><span class="demo-description">TWEAKS 02 / 03 / 05 / 06 / 07</span><button id="replayIntro">Replay entrance ↗</button><button id="toggleMotion" aria-pressed="false">Pause motion</button></div>
+  </footer>
+  <dialog id="aboutDialog"><button id="closeAbout" aria-label="Close about">×</button><p class="eyebrow">04 / ABOUT</p><h2>Cathy Zhang</h2><p>Photography, moving image and graphic design.</p><p class="about-note">About page in progress.</p></dialog>
+  <script type="module" src="previews/home-motion/scene.js?v=20261102-4"></script>
+</body>
+</html>
