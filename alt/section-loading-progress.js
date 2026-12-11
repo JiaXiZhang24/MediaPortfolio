@@ -19,6 +19,9 @@
     return Boolean(document.querySelector('.card-surface'));
   }
   function requiredImages(){
+    if(section==='graphic-design'&&document.querySelector('[data-graphic-project]')?.dataset.graphicProject==='posters'){
+      return [...document.querySelectorAll('.focus-slide[aria-current="true"] img')].map(image=>{image.loading='eager';return image;});
+    }
     return [...document.images].filter(image=>{
       if(!image.getAttribute('src'))return false;
       // Centered carousel covers are needed even during offscreen preloading.
@@ -33,9 +36,9 @@
     const app=domReady&&appReady(),images=requiredImages(),settled=images.filter(image=>image.complete).length;
     const base=(domReady?.15:0)+(loaded?.1:0)+(fontsReady?.05:0);
     const progress=Math.min(95,Math.round((base+(app?.6*(images.length?settled/images.length:1):0))*100));
-    const ready=domReady&&loaded&&fontsReady&&app&&settled===images.length;
+    const ready=domReady&&(loaded||section==='graphic-design')&&fontsReady&&app&&settled===images.length;
     send({type:'portfolio:loading',progress:ready?100:progress,ready});
-    if(ready){done=true;observer.disconnect();clearTimeout(timeout);}
+    if(ready){done=true;document.documentElement.dataset.sectionReady='true';document.dispatchEvent(new window.Event('portfolio:section-ready'));observer.disconnect();clearTimeout(timeout);}
   }
   function schedule(){if(!queued&&!done){queued=true;setTimeout(check,0);}}
   const observer=new MutationObserver(schedule);

@@ -152,7 +152,7 @@ async function loadSection(panel){
       }
       const css=doc.createElement('link');css.rel='stylesheet';css.href=new URL('alt/home-section.css?v=20261120-about-scroll-1',baseURL).href;doc.head.append(css);
       const bridge=doc.createElement('script');bridge.src=new URL('alt/home-section-bridge.js?v=20261210-rows-1',baseURL).href;doc.head.insertBefore(bridge,doc.head.firstChild);
-      const progress=doc.createElement('script');progress.src=new URL('alt/section-loading-progress.js?v=20261211-2',baseURL).href;
+      const progress=doc.createElement('script');progress.src=new URL('alt/section-loading-progress.js?v=20261211-3',baseURL).href;
       doc.head.insertBefore(progress,bridge.nextSibling);
       iframe.srcdoc='<!doctype html>\n'+doc.documentElement.outerHTML;
       iframe.addEventListener('load',()=>{
