@@ -7,7 +7,9 @@
   function appReady(){
     if(section==='photography'){
       const status=document.querySelector('#loadStatus');
-      return Boolean(status?.hidden||status?.textContent.includes('could not'));
+      const imageApp=Boolean(status?.hidden||status?.textContent.includes('could not'));
+      const root=document.documentElement;
+      return imageApp&&(root.dataset.glassExpected!=='true'||['ready','fallback'].includes(root.dataset.glassState));
     }
     if(section==='videography')return Boolean(document.querySelector('#carouselTrack .project-card'));
     if(section==='graphic-design'){
@@ -42,7 +44,7 @@
   }
   function schedule(){if(!queued&&!done){queued=true;setTimeout(check,0);}}
   const observer=new MutationObserver(schedule);
-  observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','aria-current']});
+  observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','aria-current','data-glass-state']});
   document.addEventListener('load',schedule,true);document.addEventListener('error',schedule,true);
   document.addEventListener('DOMContentLoaded',()=>{domReady=true;schedule();},{once:true});
   window.addEventListener('load',()=>{loaded=true;schedule();},{once:true});

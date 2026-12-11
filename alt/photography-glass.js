@@ -145,6 +145,7 @@ function initialize() {
   try {
     renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
   } catch (error) {
+    document.documentElement.dataset.glassState='fallback';
     console.warn('Glass previews unavailable; circular photographs remain visible.', error);
     return;
   }
@@ -257,11 +258,13 @@ function initialize() {
       renderer.render(scene, camera);
       // Reveal only after a successful render; failed or lost GL keeps the DOM fallback.
       for (const [button, record] of records) button.classList.toggle('has-glass-preview', record.mesh.visible);
+      if(records.size>=8&&[...records.keys()].every(button=>button.classList.contains('has-glass-preview')||[...button.querySelectorAll('img')].every(image=>image.complete)))document.documentElement.dataset.glassState='ready';
       trimTextures();
     } catch (error) {
       broken = true;
       for (const button of records.keys()) button.classList.remove('has-glass-preview');
       renderer.domElement.hidden = true;
+      document.documentElement.dataset.glassState='fallback';
       console.warn('Glass previews returned to still photograph mode.', error);
       return;
     }
