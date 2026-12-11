@@ -275,7 +275,7 @@
   }
 
   const previewSource=source=>document.documentElement.dataset.homeSection==='photography'&&source?.startsWith('assets/photography/')
-    ?source.replace('assets/photography/','assets/photography/previews/').replace(/\.jpg$/i,'.webp'):source;
+    ?source.replace('assets/photography/','assets/photography/previews/').replace(/\.jpg$/i,'.webp')+'?v=20261211-clear-1':source;
   function setSlotProject(slot, projectIndex) {
     const project = projects[projectIndex];
     slot.projectIndex = projectIndex;

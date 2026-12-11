@@ -123,12 +123,12 @@ async function loadSection(panel){
           doc.querySelector('#orbitDiagram').dataset.orbitLayoutScale='.8925';
           doc.querySelector('#activeSubtitle').setAttribute('aria-hidden','true');
           const optics=doc.querySelector('script[src^="alt/photography-glass.js"]');
-          optics.type='text/javascript';optics.src=new URL('alt/section-enhancements.js?v=20261211-perf-1',baseURL).href;
+          optics?.remove();
         }
         stage?.prepend(title);
         if(panel.id==='photography'){
           stage.prepend(doc.querySelector('#activeTitle'));
-          doc.querySelector('script[src^="photography.js"]').src=new URL('photography.js?v=20261211-perf-1',baseURL).href;
+          doc.querySelector('script[src^="photography.js"]').src=new URL('photography.js?v=20261211-clear-1',baseURL).href;
         }
         if(panel.id==='videography'){
           const word=doc.createElement('span');word.className='section-motion-word';
@@ -145,7 +145,7 @@ async function loadSection(panel){
         }
       }
       if(panel.id==='graphic-design'){
-        // The initial gallery needs no WebGL book or its large texture set.
+        // The zine opens first; poster originals and previews stay deferred until requested.
         for(const script of doc.querySelectorAll('script[src]'))if(/(?:three\.classic|graphic-design\.js|fragment-dither\.js)/.test(script.getAttribute('src')))script.remove();
         for(const image of doc.querySelectorAll('.fragment,.book-fallback')){image.dataset.bookSrc=image.getAttribute('src');image.removeAttribute('src');}
         for(const image of doc.querySelectorAll('#posterDesigns img')){
@@ -153,8 +153,8 @@ async function loadSection(panel){
           const preview=original.endsWith('.svg')?original:original.replace(/assets\/(kpop|posters)\//,'assets/$1/previews/');
           image.dataset.designSrc=preview;image.removeAttribute('src');
         }
-        const loader=doc.createElement('script');loader.src=new URL('alt/graphic-book-loader.js?v=20261211-perf-1',baseURL).href;loader.defer=true;doc.body.append(loader);
-        doc.querySelector('script[src^="alt/graphic-projects.js"]').src=new URL('alt/graphic-projects.js?v=20261211-perf-1',baseURL).href;
+        const loader=doc.createElement('script');loader.src=new URL('alt/graphic-book-loader.js?v=20261211-zine-first-1',baseURL).href;loader.defer=true;doc.body.append(loader);
+        doc.querySelector('script[src^="alt/graphic-projects.js"]').src=new URL('alt/graphic-projects.js?v=20261211-zine-first-1',baseURL).href;
       }
       if(panel.id==='about'){for(const image of doc.querySelectorAll('img[src]'))image.src=new URL(image.getAttribute('src').replace('assets/about/','assets/about/previews/').replace(/\.(png|jpg)$/i,'.webp'),baseURL).href;doc.querySelector('script[src^="alt/about.js"]').src=new URL('alt/about.js?v=20261211-perf-1',baseURL).href;}
       // Remove the dither before videography.js queries its canvases, so the

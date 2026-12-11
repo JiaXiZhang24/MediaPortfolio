@@ -1,4 +1,4 @@
-/* Alt 1 atlas: white editorial field and soft, image-derived optical rims. */
+/* Alt 1 atlas: clear circular photographs with no delayed lens or blur layer. */
 html[data-portfolio-version="alt-1"] #atlasView { background:#fff; }
 html[data-portfolio-version="alt-1"] #atlasHalftone { display:none!important; }
 html[data-portfolio-version="alt-1"] #atlasView .project-caption__eyebrow { display:none; }
@@ -16,8 +16,8 @@ html[data-portfolio-version="alt-1"] #atlasView .circle-image-wrap {
   box-shadow:none;
   background:#fff;
   clip-path:circle(50% at 50% 50%);
-  -webkit-mask-image:radial-gradient(circle, #000 0 66%, transparent 71%);
-  mask-image:radial-gradient(circle, #000 0 66%, transparent 71%);
+  -webkit-mask-image:none;
+  mask-image:none;
 }
 html[data-portfolio-version="alt-1"] #atlasView .photo-circle:is(:hover,:focus-visible) .circle-image-wrap {
   box-shadow:none;
@@ -26,27 +26,10 @@ html[data-portfolio-version="alt-1"] #atlasView .planet-optics {
   position:absolute; inset:0; display:block; overflow:visible;
   isolation:isolate;
 }
-/* Diffused spectral light sits behind a softly feathered circular photograph. */
+/* Keep clear photographs stable from their first paint. */
 html[data-portfolio-version="alt-1"] #atlasView .planet-optics::before,
-html[data-portfolio-version="alt-1"] #atlasView .planet-optics::after {
-  content:""; position:absolute; inset:-3px; border-radius:50%; pointer-events:none;
-  background:conic-gradient(from 35deg, #edb9c9, #e8c9a8, #d4e7cc, #b3dce8, #bcbced, #edb9c9);
-  filter:blur(4px); opacity:.44; z-index:-1;
-}
-html[data-portfolio-version="alt-1"] #atlasView .planet-optics::after {
-  inset:-6px; filter:blur(9px); opacity:.15;
-}
-html[data-portfolio-version="alt-1"] #atlasView .center-cover .planet-optics::before {
-  inset:-4px; filter:blur(6px); opacity:.42;
-}
-html[data-portfolio-version="alt-1"] #atlasView .photo-circle:is(:hover,:focus-visible) .planet-optics::before { opacity:.58; }
-/* A single pointer-transparent GPU layer renders all eight glass lenses. */
-html[data-portfolio-version="alt-1"] #atlasView .photography-glass-canvas {
-  position:absolute; inset:0; width:100%; height:100%; z-index:6; pointer-events:none;
-}
-html[data-portfolio-version="alt-1"] #atlasView .has-glass-preview .circle-image-wrap,
-html[data-portfolio-version="alt-1"] #atlasView .has-glass-preview .planet-optics::before,
-html[data-portfolio-version="alt-1"] #atlasView .has-glass-preview .planet-optics::after { opacity:0; }
+html[data-portfolio-version="alt-1"] #atlasView .planet-optics::after { content:none; }
+html[data-portfolio-version="alt-1"] #atlasView .circle-image-wrap img { filter:none; }
 /* Preview label and index inherit the earlier Alt 1 typography from alt.css. */
 @media(max-width:760px) {
   html[data-portfolio-version="alt-1"] #atlasView .orbit-diagram { width:85vw; height:min(62.05svh, 501.5px); }

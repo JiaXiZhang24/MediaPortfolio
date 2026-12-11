@@ -104,7 +104,7 @@
     row.previous.disabled=row.next.disabled=row.slides.length<2;
     row.slides.forEach(slide=>{
       const distance=Math.min(wrap(slide.index-row.index,row.slides.length),wrap(row.index-slide.index,row.slides.length));
-      if(distance<=2)slide.element.querySelectorAll('img[data-design-src]').forEach(image=>{image.loading=distance===0?'eager':'lazy';image.src=image.dataset.designSrc;image.removeAttribute('data-design-src');});
+      if(experience.dataset.graphicProject==='posters'&&distance<=2)slide.element.querySelectorAll('img[data-design-src]').forEach(image=>{image.loading=distance===0?'eager':'lazy';image.src=image.dataset.designSrc;image.removeAttribute('data-design-src');});
       const active=slide.index===row.index;slide.element.classList.toggle('is-active',active);
       slide.element.setAttribute('aria-current',String(active));
       const buttons=slide.element.matches('[data-poster-open]')?[slide.element]:[...slide.element.querySelectorAll('[data-poster-open]')];
@@ -188,8 +188,8 @@
     viewer.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight'].includes(event.key))return;event.preventDefault();event.stopPropagation();moveImage(event.key==='ArrowLeft'?-1:1);});
     viewer.addEventListener('close',()=>{rows.forEach(row=>{row.elapsed=0;});last=0;returnFocus?.focus({preventScroll:true});invalidate();});
   }
-  function changeProject(){
-    const show=experience.dataset.graphicProject!=='posters';experience.dataset.graphicProject=show?'posters':'zine';
+  function setProject(show){
+    experience.dataset.graphicProject=show?'posters':'zine';
     book.hidden=show;posters.hidden=!show;document.dispatchEvent(new Event('graphic:project-change'));
     if(show){resetRows();experience.removeAttribute('aria-labelledby');experience.setAttribute('aria-label','Poster and Kpop Fan Design galleries');invalidate();}
     else{experience.removeAttribute('aria-label');experience.setAttribute('aria-labelledby','zine-title');window.dispatchEvent(new Event('resize'));}
@@ -197,8 +197,9 @@
     toggle.setAttribute('aria-label',show?'Back to the Pablo Picasso zine':'View Posters');toggle.setAttribute('aria-controls',show?'bookStage':'posterDesigns');
     toggle.querySelector('path').setAttribute('d',show?'m15 5-7 7 7 7':'m9 5 7 7-7 7');
   }
-  // Open on the requested two-row gallery; the book keeps its existing toggle.
-  if(experience.dataset.graphicProject!=='posters')changeProject();
+  function changeProject(){setProject(experience.dataset.graphicProject!=='posters');}
+  // The Picasso zine opens first; Posters remains one click away.
+  setProject(false);
   toggle.addEventListener('click',()=>{
     if(changing)return;if(reduced.matches){changeProject();return;}
     changing=true;experience.classList.add('is-project-changing');

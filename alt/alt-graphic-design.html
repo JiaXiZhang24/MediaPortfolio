@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="alt/fragment-dither.css?v=20261011-1">
     <link rel="stylesheet" href="portfolio-ui.css?v=20261012-2">
     <link rel="stylesheet" href="alt/navigation.css?v=20261018-12">
-    <link rel="stylesheet" href="alt/graphic-design.css?v=20261018-10">
+    <link rel="stylesheet" href="alt/graphic-design.css?v=20261211-stable-1">
     <link rel="stylesheet" href="alt/graphic-projects.css?v=20261211-color-type-2">
   </head>
   <body>
@@ -39,14 +39,14 @@
           <p class="zine-heading__year">2020</p>
         </div>
 
-        <img class="fragment fragment--top-left" src="assets/graphic-design/fragment-top-left.png" width="371" height="361" alt="" aria-hidden="true">
-        <img class="fragment fragment--mid-left" src="assets/graphic-design/fragment-mid-left.png" width="265" height="271" alt="" aria-hidden="true">
-        <img class="fragment fragment--bottom-left" src="assets/graphic-design/fragment-bottom-left.png" width="286" height="205" alt="" aria-hidden="true">
-        <img class="fragment fragment--top-right" src="assets/graphic-design/fragment-top-right.png" width="303" height="421" alt="" aria-hidden="true">
-        <img class="fragment fragment--bottom-right" src="assets/graphic-design/fragment-bottom-right.png" width="280" height="207" alt="" aria-hidden="true">
-        <img class="fragment fragment--upper-middle" src="assets/graphic-design/fragment-bottom-left.png" width="286" height="205" alt="" aria-hidden="true">
-        <img class="fragment fragment--middle-right" src="assets/graphic-design/fragment-mid-left.png" width="265" height="271" alt="" aria-hidden="true">
-        <img class="fragment fragment--lower-middle" src="assets/graphic-design/fragment-bottom-right.png" width="280" height="207" alt="" aria-hidden="true">
+        <picture><source media="(min-width: 1100px)" srcset="assets/graphic-design/dithered/fragment-top-left-1.webp"><img data-dither-ready="true" class="fragment fragment--top-left" src="assets/graphic-design/dithered/fragment-top-left-2.webp" width="371" height="361" alt="" aria-hidden="true"></picture>
+        <picture><source media="(min-width: 1100px)" srcset="assets/graphic-design/dithered/fragment-mid-left-2.webp"><img data-dither-ready="true" class="fragment fragment--mid-left" src="assets/graphic-design/dithered/fragment-mid-left-2.webp" width="265" height="271" alt="" aria-hidden="true"></picture>
+        <picture><source media="(min-width: 1100px)" srcset="assets/graphic-design/dithered/fragment-bottom-left-1.webp"><img data-dither-ready="true" class="fragment fragment--bottom-left" src="assets/graphic-design/dithered/fragment-bottom-left-2.webp" width="286" height="205" alt="" aria-hidden="true"></picture>
+        <picture><source media="(min-width: 1100px)" srcset="assets/graphic-design/dithered/fragment-top-right-1.webp"><img data-dither-ready="true" class="fragment fragment--top-right" src="assets/graphic-design/dithered/fragment-top-right-2.webp" width="303" height="421" alt="" aria-hidden="true"></picture>
+        <picture><source media="(min-width: 1100px)" srcset="assets/graphic-design/dithered/fragment-bottom-right-1.webp"><img data-dither-ready="true" class="fragment fragment--bottom-right" src="assets/graphic-design/dithered/fragment-bottom-right-2.webp" width="280" height="207" alt="" aria-hidden="true"></picture>
+        <picture><source media="(min-width: 1100px)" srcset="assets/graphic-design/dithered/fragment-bottom-left-3.webp"><img data-dither-ready="true" class="fragment fragment--upper-middle" src="assets/graphic-design/dithered/fragment-bottom-left-3.webp" width="286" height="205" alt="" aria-hidden="true"></picture>
+        <picture><source media="(min-width: 1100px)" srcset="assets/graphic-design/dithered/fragment-mid-left-3.webp"><img data-dither-ready="true" class="fragment fragment--middle-right" src="assets/graphic-design/dithered/fragment-mid-left-3.webp" width="265" height="271" alt="" aria-hidden="true"></picture>
+        <picture><source media="(min-width: 1100px)" srcset="assets/graphic-design/dithered/fragment-bottom-right-2.webp"><img data-dither-ready="true" class="fragment fragment--lower-middle" src="assets/graphic-design/dithered/fragment-bottom-right-3.webp" width="280" height="207" alt="" aria-hidden="true"></picture>
 
         <div class="book-stage" id="bookStage" data-book-animation="published">
           <img class="book-fallback" src="assets/zine/cover.jpg" alt="Pablo Picasso zine cover">
@@ -86,11 +86,10 @@
 
     <dialog id="posterViewer" class="poster-viewer" aria-label="Poster gallery"><button type="button" class="poster-viewer-close" data-poster-close="">Close</button><img data-poster-image="" alt=""><button type="button" class="poster-viewer-arrow" data-poster-prev="" aria-label="Previous poster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button><button type="button" class="poster-viewer-arrow" data-poster-next="" aria-label="Next poster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button></dialog>
     <script src="fragment-geometry.js?v=20261012-2"></script>
-    <script src="vendor/three.classic.js?v=20261012-1"></script>
+    <script src="vendor/three.classic.min.js?v=20261211-1"></script>
     <script src="graphic-design.js?v=20261208-projects-1"></script>
 
-    <script src="alt/graphic-projects.js?v=20261211-color-type-3"></script>
-    <script src="alt/fragment-dither.js?v=20261011-1" defer></script>
+    <script src="alt/graphic-projects.js?v=20261211-zine-first-1"></script>
     <script src="page-transition.js?v=20261012-2" defer></script>
   </body>
 </html>

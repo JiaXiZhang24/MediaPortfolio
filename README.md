@@ -45,6 +45,8 @@ Open `photography.html` for the orbit manuscript photography portfolio.
 
 The continuous home loads each section when viewed. Direct section links defer the home WebGL download. The home animation reveals its first seven cards, then loads the remaining 21 with three background requests at a time.
 
-The design rows use nearby WebP previews and preserve full-size originals for enlargement. The 3D zine, decorative fragments, Three.js and book textures load only when the book is opened. Photography index images and About use smaller display copies; photo galleries and saved layouts keep their original media and stable IDs.
+The design rows use nearby WebP previews and preserve full-size originals for enlargement. Graphic Design opens on the Picasso zine; the Posters arrow opens the two design rows. Poster previews remain deferred until those rows are opened. The puzzle pieces use pre-rendered, lossless dithered assets from their first paint, with responsive ink sizes and original transparency. Photography uses clear circular display copies with no WebGL lens or blurred rim. About uses smaller display copies; photo galleries and saved layouts keep their original media and stable IDs.
 
 `preservation/optimize_web_previews.py` in the parent workspace rebuilds the display copies without replacing originals. The `.min.js` Three.js files are generated from the existing vendored revision 180 using esbuild 0.28.2 (`--minify --legal-comments=eof`; ESM for core/module). The minified module imports `three.core.min.js`. Original library files remain intact.
+
+`preservation/build_fragment_dither.py` in the parent workspace rebuilds the static puzzle assets from the preserved original PNGs. Runtime dithering is no longer needed by the Alt 1 zine. Saved Glass Ball Orbit code and media remain separate and preserved.
