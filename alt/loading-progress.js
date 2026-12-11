@@ -28,7 +28,7 @@
     const finish=()=>{
       dismissed=true;root.classList.remove('has-initial-loader');
       for(const content of document.querySelectorAll('.home-header,.continuous-portfolio'))content.inert=false;
-      if(overlay)overlay.hidden=true;render();clearTimeout(safety);
+      if(overlay)overlay.hidden=true;render();clearTimeout(safety);window.dispatchEvent(new window.Event('portfolio:loading-dismissed'));
     };
     if(!overlay||matchMedia('(prefers-reduced-motion: reduce)').matches)finish();else setTimeout(finish,140);
   }

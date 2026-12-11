@@ -40,3 +40,11 @@ Open `photography.html` for the orbit manuscript photography portfolio.
 - Galleries contain all supplied photographs. Botanic Gardens has separate Kew Garden and Shanghai Botanic Garden sections.
 - Project years are currently blank in `photography-data.json`; add them there when confirmed.
 - Gallery photos open in a full-size viewer, and the page supports keyboard navigation and reduced motion.
+
+## Web performance (December 11)
+
+The continuous home loads each section when viewed. Direct section links defer the home WebGL download. The home animation reveals its first seven cards, then loads the remaining 21 with three background requests at a time.
+
+The design rows use nearby WebP previews and preserve full-size originals for enlargement. The 3D zine, decorative fragments, Three.js and book textures load only when the book is opened. Photography index images and About use smaller display copies; photo galleries and saved layouts keep their original media and stable IDs.
+
+`preservation/optimize_web_previews.py` in the parent workspace rebuilds the display copies without replacing originals. The `.min.js` Three.js files are generated from the existing vendored revision 180 using esbuild 0.28.2 (`--minify --legal-comments=eof`; ESM for core/module). The minified module imports `three.core.min.js`. Original library files remain intact.

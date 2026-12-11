@@ -159,6 +159,7 @@
   }
 
   function loadTexture(src) {
+    if(document.documentElement.dataset.homeSection==='graphic-design')src=src.replace('assets/zine/','assets/zine/previews/').replace(/\.jpg$/i,'.webp');
     return new Promise((resolve, reject) => {
       textureLoader.load(
         src,

@@ -1,4 +1,4 @@
-import * as THREE from '../vendor/three.module.js';
+import * as THREE from '../vendor/three.module.min.js';
 import {homeCardLinks} from './home-card-links.js?v=20261108-years-2';
 
 const $=selector=>document.querySelector(selector);
@@ -195,16 +195,18 @@ async function initialize(){
   host.append(renderer.domElement);renderer.domElement.setAttribute('aria-hidden','true');
   scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(43,1,.1,60);camera.position.z=10;
   resize();let loaded=0;
-  const images=await Promise.all(works.map(work=>new Promise(resolve=>{
-   const image=new Image();image.decoding='async';
-   const finish=value=>{loaded++;window.PortfolioLoading?.update('home',Math.round(loaded/works.length*95));resolve(value);};
-   image.onload=()=>finish({work,image});image.onerror=()=>finish(null);image.src=work.src;
-  })));
-  const available=images.filter(Boolean);if(!available.length)throw new Error('Portfolio images could not load.');
-  available.forEach(({work,image},index)=>addCard(work,image,index,available.length));
-  host.setAttribute('aria-label',`${available.length} floating portfolio images. Click an image to preview its project.`);
-  renderer.compile(scene,camera);
-  reveal();
+  const initial=works.map((work,index)=>({work,index})).filter(({index})=>index%4===0);
+  const load=({work,index},critical=false)=>new Promise(resolve=>{
+   const image=new Image();image.decoding='async';image.fetchPriority=critical?'high':'low';
+   image.onload=()=>{addCard(work,image,index,works.length);loaded++;if(critical)window.PortfolioLoading?.update('home',Math.round(loaded/initial.length*95));host.setAttribute('aria-label',`${cards.length} floating portfolio images. Click an image to preview its project.`);resolve();};
+   image.onerror=()=>resolve();image.src=work.src;
+  });
+  await Promise.all(initial.map(item=>load(item,true)));
+  if(!cards.length)throw new Error('Portfolio images could not load.');
+  renderer.compile(scene,camera);reveal();
+  const remaining=works.map((work,index)=>({work,index})).filter(({index})=>index%4!==0);
+  async function next(){while(remaining.length){await load(remaining.shift());$('#loadingStatus').textContent=`Portfolio ready. ${cards.length} images loaded.`;}}
+  await Promise.all([next(),next(),next()]);
  }catch(error){
   console.error('Portfolio gallery:',error);
   const fallback=$('#fallbackGallery');fallback.hidden=false;

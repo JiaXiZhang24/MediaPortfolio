@@ -1,4 +1,4 @@
-import * as THREE from '../vendor/three.module.js';
+import * as THREE from '../vendor/three.module.min.js';
 
 // One transparent WebGL surface follows the existing, accessible DOM circles.
 // Their buttons, orbit calculation, hover scale, and slideshow remain authoritative.

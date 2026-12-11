@@ -5,7 +5,7 @@ const embeds=panels.filter(panel=>panel.dataset.sectionSource);
 const frames=new Map();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const baseURL=new URL('../',location.href);
-let scrollFrame=0,pendingScroll=0,active='home';
+let scrollFrame=0,pendingScroll=0,active='home',navigationTarget=null;
 
 function measureHeader(){root.style.setProperty('--home-header-height',`${header.getBoundingClientRect().height}px`);}
 new ResizeObserver(measureHeader).observe(header);measureHeader();
@@ -41,7 +41,7 @@ function updateVisible(){
 function jump(id,behavior=reduced.matches?'auto':'smooth'){
   const panel=document.getElementById(id);
   if(!panels.includes(panel))return;
-  if(panel.dataset.sectionSource)loadSection(panel);
+  if(panel.dataset.sectionSource){navigationTarget=frames.get(id)?.ready?null:id;loadSection(panel);}else navigationTarget=null;
   const top=id==='home'?0:panel.getBoundingClientRect().top+scrollY-header.getBoundingClientRect().height;
   window.scrollTo({top,behavior});
   const url=new URL(location.href);url.hash=id;
@@ -122,12 +122,13 @@ async function loadSection(panel){
           // Growing the oval should not also grow the surrounding thumbnails.
           doc.querySelector('#orbitDiagram').dataset.orbitLayoutScale='.8925';
           doc.querySelector('#activeSubtitle').setAttribute('aria-hidden','true');
-          doc.querySelector('script[src^="alt/photography-glass.js"]').src=new URL('alt/photography-glass.js?v=20261105-colour-restored-1',baseURL).href;
+          const optics=doc.querySelector('script[src^="alt/photography-glass.js"]');
+          optics.type='text/javascript';optics.src=new URL('alt/section-enhancements.js?v=20261211-perf-1',baseURL).href;
         }
         stage?.prepend(title);
         if(panel.id==='photography'){
           stage.prepend(doc.querySelector('#activeTitle'));
-          doc.querySelector('script[src^="photography.js"]').src=new URL('photography.js?v=20261108-index-labels-1',baseURL).href;
+          doc.querySelector('script[src^="photography.js"]').src=new URL('photography.js?v=20261211-perf-1',baseURL).href;
         }
         if(panel.id==='videography'){
           const word=doc.createElement('span');word.className='section-motion-word';
@@ -143,7 +144,19 @@ async function loadSection(panel){
           note.textContent='A ZINE I MADE AT 16';stage.append(note);
         }
       }
-      if(panel.id==='graphic-design')doc.documentElement.classList.add('fragment-dither-pending');
+      if(panel.id==='graphic-design'){
+        // The initial gallery needs no WebGL book or its large texture set.
+        for(const script of doc.querySelectorAll('script[src]'))if(/(?:three\.classic|graphic-design\.js|fragment-dither\.js)/.test(script.getAttribute('src')))script.remove();
+        for(const image of doc.querySelectorAll('.fragment,.book-fallback')){image.dataset.bookSrc=image.getAttribute('src');image.removeAttribute('src');}
+        for(const image of doc.querySelectorAll('#posterDesigns img')){
+          const original=image.getAttribute('src');image.dataset.fullSrc=new URL(original,baseURL).href;
+          const preview=original.endsWith('.svg')?original:original.replace(/assets\/(kpop|posters)\//,'assets/$1/previews/');
+          image.dataset.designSrc=preview;image.removeAttribute('src');
+        }
+        const loader=doc.createElement('script');loader.src=new URL('alt/graphic-book-loader.js?v=20261211-perf-1',baseURL).href;loader.defer=true;doc.body.append(loader);
+        doc.querySelector('script[src^="alt/graphic-projects.js"]').src=new URL('alt/graphic-projects.js?v=20261211-perf-1',baseURL).href;
+      }
+      if(panel.id==='about'){for(const image of doc.querySelectorAll('img[src]'))image.src=new URL(image.getAttribute('src').replace('assets/about/','assets/about/previews/').replace(/\.(png|jpg)$/i,'.webp'),baseURL).href;doc.querySelector('script[src^="alt/about.js"]').src=new URL('alt/about.js?v=20261211-perf-1',baseURL).href;}
       // Remove the dither before videography.js queries its canvases, so the
       // home copy neither displays nor generates that background.
       if(panel.id==='videography'){
@@ -152,7 +165,7 @@ async function loadSection(panel){
       }
       const css=doc.createElement('link');css.rel='stylesheet';css.href=new URL('alt/home-section.css?v=20261120-about-scroll-1',baseURL).href;doc.head.append(css);
       const bridge=doc.createElement('script');bridge.src=new URL('alt/home-section-bridge.js?v=20261210-rows-1',baseURL).href;doc.head.insertBefore(bridge,doc.head.firstChild);
-      const progress=doc.createElement('script');progress.src=new URL('alt/section-loading-progress.js?v=20261211-4',baseURL).href;
+      const progress=doc.createElement('script');progress.src=new URL('alt/section-loading-progress.js?v=20261211-perf-1',baseURL).href;
       doc.head.insertBefore(progress,bridge.nextSibling);
       iframe.srcdoc='<!doctype html>\n'+doc.documentElement.outerHTML;
       iframe.addEventListener('load',()=>{
@@ -177,7 +190,7 @@ addEventListener('message',event=>{
   if(data.type==='portfolio:loading'){
     window.PortfolioLoading?.update(id,Math.max(15,Math.min(100,Number(data.progress)||0)));
     if(data.ready===true){
-      record.ready=true;clearTimeout(record.loadingTimeout);
+      record.ready=true;if(navigationTarget===id)navigationTarget=null;clearTimeout(record.loadingTimeout);
       const panel=document.getElementById(id);panel.classList.remove('is-error');panel.classList.add('is-ready');
       window.PortfolioLoading?.finish(id);record.resolveReady?.();updateVisible();
     }
@@ -203,8 +216,8 @@ addEventListener('message',event=>{
 });
 
 const preload=new IntersectionObserver(entries=>{
-  for(const entry of entries)if(entry.isIntersecting){loadSection(entry.target);preload.unobserve(entry.target);}
-},{rootMargin:'100% 0px'});
+  for(const entry of entries)if(entry.isIntersecting&&(!navigationTarget||navigationTarget===entry.target.id)){loadSection(entry.target);preload.unobserve(entry.target);}
+},{rootMargin:'0px 0px'});
 embeds.forEach(panel=>preload.observe(panel));
 updateVisible();
 if(location.hash&&panels.some(panel=>`#${panel.id}`===location.hash))requestAnimationFrame(()=>jump(location.hash.slice(1),'auto'));

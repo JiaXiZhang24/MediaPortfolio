@@ -103,6 +103,8 @@
   function updateSelection(row){
     row.previous.disabled=row.next.disabled=row.slides.length<2;
     row.slides.forEach(slide=>{
+      const distance=Math.min(wrap(slide.index-row.index,row.slides.length),wrap(row.index-slide.index,row.slides.length));
+      if(distance<=2)slide.element.querySelectorAll('img[data-design-src]').forEach(image=>{image.loading=distance===0?'eager':'lazy';image.src=image.dataset.designSrc;image.removeAttribute('data-design-src');});
       const active=slide.index===row.index;slide.element.classList.toggle('is-active',active);
       slide.element.setAttribute('aria-current',String(active));
       const buttons=slide.element.matches('[data-poster-open]')?[slide.element]:[...slide.element.querySelectorAll('[data-poster-open]')];
@@ -176,7 +178,7 @@
     if(!viewer)return;viewerItems=row.items;viewerIndex=viewerItems.indexOf(button);returnFocus=button;showImage();viewer.showModal();
   }
   function showImage(){
-    const source=viewerItems[viewerIndex].querySelector('img'),image=viewer.querySelector('[data-poster-image]');image.src=source.src;image.alt=source.alt;
+    const source=viewerItems[viewerIndex].querySelector('img'),image=viewer.querySelector('[data-poster-image]');image.src=source.dataset.fullSrc||source.src;image.alt=source.alt;
     viewer.querySelector('[data-poster-prev]').disabled=viewerIndex===0;viewer.querySelector('[data-poster-next]').disabled=viewerIndex===viewerItems.length-1;
   }
   function moveImage(step){viewerIndex=clamp(viewerIndex+step,0,viewerItems.length-1);showImage();}
@@ -188,7 +190,7 @@
   }
   function changeProject(){
     const show=experience.dataset.graphicProject!=='posters';experience.dataset.graphicProject=show?'posters':'zine';
-    book.hidden=show;posters.hidden=!show;
+    book.hidden=show;posters.hidden=!show;document.dispatchEvent(new Event('graphic:project-change'));
     if(show){resetRows();experience.removeAttribute('aria-labelledby');experience.setAttribute('aria-label','Poster and Kpop Fan Design galleries');invalidate();}
     else{experience.removeAttribute('aria-label');experience.setAttribute('aria-labelledby','zine-title');window.dispatchEvent(new Event('resize'));}
     if(projectLabel)projectLabel.hidden=show;

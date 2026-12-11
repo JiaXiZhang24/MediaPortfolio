@@ -274,10 +274,12 @@
     return slot;
   }
 
+  const previewSource=source=>document.documentElement.dataset.homeSection==='photography'&&source?.startsWith('assets/photography/')
+    ?source.replace('assets/photography/','assets/photography/previews/').replace(/\.jpg$/i,'.webp'):source;
   function setSlotProject(slot, projectIndex) {
     const project = projects[projectIndex];
     slot.projectIndex = projectIndex;
-    slot.button.querySelector("img").src = project.cover;
+    slot.button.querySelector("img").src = previewSource(project.cover);
     slot.button.setAttribute("aria-label", `Select ${project.title}`);
     slot.button.title = project.title;
   }
@@ -428,13 +430,13 @@
 
   function setCenterProject(project) {
     stopCenterSlideshow();
-    centerSlides = project.sections.flatMap((section) => section.images);
+    centerSlides = project.sections.flatMap((section) => section.images).map(previewSource);
     centerSlideIndex = 0;
     const firstImage = centerSlides[0] || project.cover;
     if (centerCover.dataset.previewSwitch === "instant") {
       // The cover is already loaded by the orbit thumbnail. Cut to it on selection;
       // only the subsequent slideshow within this project keeps its dissolve.
-      const preview = project.cover || firstImage;
+      const preview = previewSource(project.cover) || firstImage;
       visibleCenterImage = 0;
       centerImages.forEach((image, index) => {
         image.src = preview;

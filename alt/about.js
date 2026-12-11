@@ -16,7 +16,8 @@ async function showPhoto(step) {
   const selected = current;
   const token = ++request;
   const next = new Image();
-  next.src = `assets/about/${photos[selected][0]}`;
+  const source=photos[selected][0];
+  next.src = document.documentElement.dataset.homeSection==='about'?`assets/about/previews/${source.replace(/\.(png|jpg)$/i,'.webp')}`:`assets/about/${source}`;
   try { await next.decode(); } catch { return; }
   if (token !== request) return;
   portrait.src = next.src;
